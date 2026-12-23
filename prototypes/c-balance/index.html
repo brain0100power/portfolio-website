@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ediz Köller, Diplom-Informatiker</title>
+<meta name="description" content="Projects by Ediz Köller, Diplom-Informatiker (German degree in computer science), Germany.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- Prototype only: ?photo shows the version with a photo. The real site needs no script. -->
+<script>if (new URLSearchParams(location.search).has('photo')) document.documentElement.classList.add('with-photo')</script>
+</head>
+<body>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="#cv">CV (PDF)</a>
+  </nav>
+  <div class="me">
+    <h1>Ediz <br>Köller</h1>
+    <p>Diplom-Informatiker, Germany<br>(German degree in computer science)</p>
+  </div>
+  <img class="photo" src="images/photo.svg" width="800" height="1000" alt="[Photo of Ediz Köller]">
+  <p class="intro">[Two sentences about what you do and what kind of work you are looking for. This is the most important text on the site, so it should be specific and sound like you.]</p>
+</header>
+
+<main>
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="projects-head">
+      <h2 id="projects-title">Projects</h2>
+      <p>Orange marks <span class="mine">my part</span></p>
+    </div>
+    <input class="only" type="checkbox" id="only">
+    <label class="switch" for="only">Show only my part</label>
+
+    <article class="project wide">
+      <div class="text">
+        <h3><a href="project.html">[Project title]</a></h3>
+        <p class="year">[Year]</p>
+        <p>[One sentence: what it does and for whom.]</p>
+        <dl>
+          <dt>Role</dt><dd><span class="mine">[Your part in it]</span></dd>
+          <dt>Built with</dt><dd>[Main technologies]</dd>
+        </dl>
+      </div>
+      <!-- --x --y --w --h: where my part is in the picture -->
+      <figure class="picture first" style="--x:22.5%; --y:14.4%; --w:47.5%; --h:50%">
+        <img src="images/landscape.svg" width="1600" height="1000" alt="[Image description]">
+        <span class="part"><span>My part</span></span>
+      </figure>
+    </article>
+
+    <article class="project tall">
+      <div class="text">
+        <h3><a href="project.html">[A project with a noticeably longer title]</a></h3>
+        <p class="year">[Year to year]</p>
+        <p>[Two sentences. The first says what the project does and for whom. The second names the hardest problem you solved and how.]</p>
+        <dl>
+          <dt>Role</dt><dd><span class="mine">[Your part in it]</span></dd>
+          <dt>Built with</dt><dd>[Main technologies]</dd>
+        </dl>
+      </div>
+      <figure class="picture" style="--x:20.8%; --y:54.5%; --w:58.4%; --h:37.4%">
+        <img src="images/portrait.svg" width="1200" height="1600" alt="[Image description]">
+        <span class="part"><span>My part</span></span>
+      </figure>
+    </article>
+
+    <!-- No image: the sentence is the picture -->
+    <article class="project words">
+      <div class="text">
+        <h3><a href="project.html">[Short title]</a></h3>
+        <p class="year">[Year]</p>
+      </div>
+      <div class="statement">
+        <p>[One sentence: what it does and for whom.]</p>
+        <dl>
+          <dt>Role</dt><dd><span class="mine">[Your part in it]</span></dd>
+          <dt>Built with</dt><dd>[Main technologies]</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="project tall">
+      <div class="text">
+        <h3><a href="project.html">[Project title]</a></h3>
+        <p class="year">[Year]</p>
+        <p>[One sentence: what it does and for whom.]</p>
+        <dl>
+          <dt>Role</dt><dd><span class="mine">[Your part in it]</span></dd>
+          <dt>Built with</dt><dd>[Main technologies]</dd>
+        </dl>
+      </div>
+      <figure class="picture" style="--x:36%; --y:16%; --w:56%; --h:39%">
+        <img src="images/square.svg" width="1200" height="1200" alt="[Image description]">
+        <span class="part"><span>My part</span></span>
+      </figure>
+    </article>
+  </section>
+
+  <div class="background">
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <ul>
+        <li>[An award, publication, certificate or result you are proud of] <span class="when">[Year]</span></li>
+        <li>[Another achievement, with one measurable detail] <span class="when">[Year]</span></li>
+        <li>[Another achievement] <span class="when">[Year]</span></li>
+      </ul>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <ul>
+        <li><b>[Position], [Employer].</b> [One or two sentences on responsibility and result.] <span class="when">[Start to end]</span></li>
+        <li><b>[Position], [Employer].</b> [One sentence.] <span class="when">[Start to end]</span></li>
+        <li><b>Diplom in computer science, [University].</b> [Thesis topic or focus.] <span class="when">[Start to end]</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<div class="end">
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <p>[One sentence inviting people to write, with what you are open to.]</p>
+    <p class="email"><a href="#email">[Email address]</a></p>
+    <p class="links"><a href="#cv" id="cv">CV (PDF)</a> <a href="#github">GitHub</a> <a href="#linkedin">LinkedIn</a></p>
+  </section>
+  <footer><a href="#legal">Legal notice</a> <a href="#privacy">Privacy</a></footer>
+</div>
+
+</body>
+</html>
