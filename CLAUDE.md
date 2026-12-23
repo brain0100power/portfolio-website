@@ -8,7 +8,8 @@ Read `docs/project/STATUS.md` first. It says where the project stands and what c
 - Simple and clean beats spectacular. Nothing overengineered, nothing that looks AI-generated or like a template.
 - Never invent facts about the owner. Unknown content is a visible placeholder in square brackets, such as `[Project title]`.
 - This repository is public. Only commit personal information that is also meant to appear on the website. Raw material goes in `private/`, which Git ignores.
-- No pushing, publishing, paid services or new dependencies without the owner's approval. The owner does the launch.
+- The main session pushes the working branch to GitHub after every work package. Approved stages go to `main` with a version tag. Subagents do not commit or push.
+- No website launch, paid services or new dependencies without the owner's approval. The owner does the launch.
 - Only one agent edits the website source at a time.
 
 ## Where things are

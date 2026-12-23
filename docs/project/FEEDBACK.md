@@ -9,3 +9,4 @@
 - English is a must; no German version for now.
 - Must work in all standard browsers and on 4K displays.
 - Approved stages 0 and 1.
+- Wants progress and versions tracked on GitHub.
