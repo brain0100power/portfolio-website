@@ -1,0 +1,208 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/*
+  Three positions, used everywhere:
+  1. page edge   where you are (section heading)
+  2. axis, left  when, and what it looks like (dates, images)
+  3. axis, right what there is to say, and where you can go
+*/
+:root {
+  --paper: #fff;
+  --ink: #15201b;
+  --ink-2: #55625b;
+  --link: #00693e; /* the only colour; it always means "you can go there" */
+
+  --edge: clamp(1.25rem, 3.4vw, 3.5rem);
+  --gap: 1.75rem;
+  --where: 9.75rem;
+  --when: 17.5rem;
+  --measure: 35rem;
+  --section: 6.5rem;
+
+  --lead: 1.75rem;
+  --title: 1.375rem;
+}
+
+/* Below 1100px the page edge and the axis fall together: two positions left. */
+@media (max-width: 68.74em) {
+  :root { --where: 0rem; --when: 31vw; --section: 5rem; --lead: 1.5rem; --gap: 1.5rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+
+html {
+  /* Readable minimum, then slow growth; on very large screens the layout scales as a whole. */
+  font-size: clamp(1.0625rem, max(0.6rem + 0.55vw, 1.1vw), 4rem);
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 "Atkinson Hyperlegible Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-weight: 650; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: max(1px, 0.06em); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: max(2px, 0.11em); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 1px; }
+.quiet { text-decoration-color: transparent; transition: text-decoration-color 120ms; }
+.quiet:hover { text-decoration-color: currentColor; }
+
+.skip { position: absolute; left: var(--edge); top: -10rem; z-index: 2; background: var(--paper); padding: 0.5rem; }
+.skip:focus { top: 0.5rem; }
+
+/* Header: the name ends at the axis, the ways on start there. */
+.head {
+  position: sticky; top: 0; z-index: 1;
+  display: grid; grid-template-columns: calc(var(--where) + var(--gap) + var(--when)) minmax(0, 1fr);
+  column-gap: var(--gap); align-items: baseline;
+  padding: 1rem var(--edge) 0.875rem;
+  background: var(--paper);
+}
+.head-name { justify-self: end; font-weight: 650; transition: opacity 160ms, visibility 160ms; }
+.head-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.js .at-top .head-name { opacity: 0; visibility: hidden; }
+
+/* Opening */
+.opening {
+  display: grid; grid-template-columns: calc(var(--where) + var(--gap) + var(--when)) minmax(0, 1fr);
+  column-gap: var(--gap); align-items: baseline;
+  padding: 5.5rem var(--edge) 0;
+}
+.who { text-align: right; }
+.who h1 { font-size: 4.5rem; line-height: 1; letter-spacing: -0.025em; margin-right: 0.01em; }
+.who p { margin-top: 1rem; }
+.who .note { margin-top: 0; }
+.photo { width: 12rem; margin: 1.75rem 0 0 auto; }
+.photo[hidden] { display: none; }
+.lead { font-size: var(--lead); line-height: 1.36; letter-spacing: -0.006em; max-width: 32rem; }
+.ways { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.5rem; }
+.note, .when, .facts, figcaption { color: var(--ink-2); }
+
+/* Sections and entries */
+.section {
+  display: grid; grid-template-columns: var(--where) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding: var(--section) var(--edge) 0;
+}
+.section > h2 { font-size: var(--title); line-height: 2rem; position: sticky; top: 4.75rem; align-self: start; }
+.entries, .stack { min-width: 0; }
+.entry {
+  display: grid; grid-template-columns: var(--when) minmax(0, 1fr);
+  column-gap: var(--gap); align-items: baseline;
+}
+.entry > * { grid-column: 2; max-width: var(--measure); min-width: 0; }
+.entry > .when { grid-column: 1; grid-row: 1; text-align: right; line-height: 2rem; max-width: none; }
+.entry > h3 { line-height: 2rem; }
+.entry > .picture {
+  grid-column: 1; grid-row: 2 / span 2; align-self: start; justify-self: end;
+  /* Equal area for every format: width follows the square root of the ratio. */
+  width: min(100%, 13rem);
+  width: min(100%, 13.6rem * sqrt(var(--ratio, 1)));
+  margin-top: 0.625rem;
+}
+.picture a { display: block; }
+.entry + .entry { margin-top: 1.25rem; }
+.projects .entry + .entry { margin-top: 4rem; }
+.projects h3 { font-size: var(--title); }
+.projects .body { padding-top: 0.125rem; }
+.projects .body > p { font-size: 1.125rem; }
+.facts { margin-top: 0.75rem; }
+.facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
+.achievements p { line-height: 2rem; }
+.achievements .entry + .entry { margin-top: 0; }
+
+/* Project page */
+.project .entry > h1 { font-size: 3.25rem; line-height: 1.06; letter-spacing: -0.02em; max-width: 15em; }
+.project .title { padding-top: 5.5rem; }
+.title .lead { margin-top: 1.5rem; max-width: 30rem; }
+.title .facts { margin-top: 1.5rem; }
+.title .ways { margin-top: 1rem; }
+.project .title { align-items: baseline; }
+.section-figure { padding: 4rem var(--edge) 0 calc(var(--edge) + var(--where) + var(--gap)); }
+.figure { align-items: start; }
+.entry.figure > .wide { max-width: none; }
+.entry.figure > figcaption, .aside figcaption { text-align: right; line-height: 1.4; text-wrap: balance; }
+.entry.figure > figcaption { grid-column: 1; grid-row: 1; justify-self: end; max-width: 16rem; margin-top: -0.25rem; }
+.prose p + p { margin-top: 1rem; }
+.entry > .aside { grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: min(100%, 15.5rem); margin-top: 0.5rem; }
+.aside figcaption { margin-top: 0.625rem; }
+.prose { padding-top: 0.25rem; }
+.entry > .next { font-size: var(--title); font-weight: 650; line-height: 2rem; }
+
+/* Contact and footer, the same on every page */
+.contact .lead { margin-top: -0.125rem; }
+.foot { padding-bottom: 2rem; }
+.legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 5rem; }
+
+@media (max-width: 68.74em) {
+  .section { display: block; }
+  .section-figure { padding-left: var(--edge); }
+  .section > h2 { position: static; width: calc(var(--when)); text-align: right; font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .back { margin-bottom: 0.5rem; width: var(--when); text-align: right; }
+  /* Sections without dates or images need no second row: heading left, text right. */
+  .plain { display: grid; grid-template-columns: var(--when) minmax(0, 1fr); column-gap: var(--gap); }
+  .plain .entry { display: block; }
+  .head, .opening { grid-template-columns: var(--when) minmax(0, 1fr); }
+  .head-links { column-gap: 1rem; }
+  .who h1 { font-size: clamp(2.5rem, 5.6vw, 4rem); }
+  .project .entry > h1 { font-size: 2.5rem; }
+}
+
+/* No room for all links: contact and CV stay, the sections are one scroll away. */
+@media (max-width: 47.99em) { .head .wide-only { display: none; } }
+
+/* Phones: one column. Names and headings stay at the edge, everything below them hangs one step in. */
+@media (max-width: 39.99em) {
+  :root { --when: 0rem; --section: 4rem; --lead: 1.375rem; --edge: 1.25rem; --step: 1.25rem; }
+  .head { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
+  .head-links { margin-left: auto; gap: 1.25rem; }
+  .opening { display: block; padding-top: 2rem; }
+  .who, .entry > .when, .entry.figure > figcaption, .aside figcaption, .section > h2, .back { text-align: left; width: auto; }
+  .who h1 { font-size: 3rem; margin-left: -0.03em; }
+  .who p { margin-top: 0.625rem; }
+  .photo { width: 7.5rem; margin: 1.25rem 0 0; }
+  .opening .intro { margin-top: 1.75rem; }
+  .opening .intro, .entries, .stack { padding-left: var(--step); }
+  .section > h2 { margin-bottom: 0.75rem; }
+  .entry, .plain { display: block; }
+  .entry > * { justify-self: auto !important; }
+  .entry > h3, .entry > .next { line-height: 1.3; }
+  .entry > .when { line-height: 1.5; }
+  .projects .entry + .entry { margin-top: 3.25rem; }
+  .entry + .entry, .achievements .entry + .entry { margin-top: 1.25rem; }
+  .achievements p { line-height: 1.5; }
+  .entry > .picture { margin: 0.75rem 0; width: min(100%, 12rem * sqrt(var(--ratio, 1))); }
+  .project .title { padding-top: 2rem; }
+  .project .entry > h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
+  .title .lead { margin-top: 1.25rem; }
+  .section-figure { padding-top: 2.5rem; }
+  .entry.figure > figcaption { margin-top: 0.625rem; max-width: none; }
+  .entry > .aside { width: min(100%, 15rem); margin: 1.5rem 0 0; }
+}
+
+/* Moving between list and project: title and image travel to their new place. */
+.vt-head { view-transition-name: head; }
+.vt-title { view-transition-name: p1-title; }
+.vt-image { view-transition-name: p1-image; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+  html:focus-within { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
