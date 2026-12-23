@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env*
+# Generated evidence, can be recreated with tools/screenshot.mjs
+screenshots/
+test-results/
+playwright-report/
+# Raw or private material: this repository is public
+private/
+.claude/settings.local.json
