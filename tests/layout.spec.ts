@@ -1,0 +1,29 @@
+import { expect, test, writeUp } from './fixtures.ts';
+
+const widths = [360, 390, 768, 1024, 1440, 1920, 2560, 3840];
+
+for (const path of ['/', '/?projects=2', '/?projects=3', writeUp]) {
+  test(`no horizontal overflow and formulas fit their fields: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
+      await page.evaluate(() => document.fonts.ready);
+      const problems = await page.evaluate(() => {
+        const found: string[] = [];
+        const extra = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        if (extra > 0) found.push(`page is ${extra}px too wide`);
+        for (const math of document.querySelectorAll<Element>('.field.formula math')) {
+          const field = math.closest('.field')!.getBoundingClientRect();
+          if (!field.width) continue;
+          // The box of a block formula is as wide as its container, so measure its content.
+          const parts = [...math.querySelectorAll('mi, mo, mn')].map((part) => part.getBoundingClientRect());
+          const left = Math.min(...parts.map((part) => part.left));
+          const right = Math.max(...parts.map((part) => part.right));
+          if (left < field.left || right > field.right) found.push('a formula is wider than its field');
+        }
+        return found;
+      });
+      expect(problems, `at ${width}px`).toEqual([]);
+    }
+  });
+}

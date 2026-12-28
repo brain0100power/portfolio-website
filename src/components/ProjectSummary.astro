@@ -1,0 +1,21 @@
+---
+/** A project in the list: figure, title, one or two sentences, facts. All of it is one link. */
+import { type Project, projectPath, teamText } from '../lib/projects.ts';
+import KeyFigure from './KeyFigure.astro';
+
+interface Props {
+  project: Project;
+  place: 'list' | 'next';
+  eager?: boolean;
+}
+
+const { project, place, eager } = Astro.props;
+const { title, summary, year, topics } = project.data;
+---
+
+<div class="text">
+  <h3><a href={projectPath(project)}>{title}</a></h3>
+  <p>{summary}</p>
+  <p class="facts">{teamText(project)}, {year}. {topics}</p>
+</div>
+<KeyFigure project={project} place={place} eager={eager} />

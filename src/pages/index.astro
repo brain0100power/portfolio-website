@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Pager from '../components/Pager.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
+import { site } from '../config/site.ts';
+import { achievements, experience } from '../content/history.ts';
+import Base from '../layouts/Base.astro';
+import { emailHref } from '../lib/links.ts';
+import { pageBootScript } from '../lib/pages.ts';
+import { getProjects, paginate } from '../lib/projects.ts';
+
+const pages = paginate(await getProjects());
+const total = pages.length;
+
+const photos = import.meta.glob<ImageMetadata>('../assets/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  import: 'default',
+});
+const photo = site.photo ? photos[`../assets/${site.photo}`] : undefined;
+if (site.photo && !photo) throw new Error(`There is no photo '${site.photo}' in src/assets/`);
+
+const title = `${site.name}, ${site.degree}`;
+const description = `Technical projects and write-ups by ${site.name}, ${site.degree} (${site.degreeNote}), ${site.country}.`;
+const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name });
+---
+
+<Base title={title} description={description} home math>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={person}></script>
+    {total > 1 && <script is:inline set:html={pageBootScript(total)}></script>}
+  </Fragment>
+
+  <div class:list={['intro', { 'with-photo': photo }]}>
+    <p class="lead">{site.intro}</p>
+    {
+      photo && (
+        <Image
+          class="photo"
+          src={photo}
+          alt={`Photo of ${site.name}`}
+          widths={[200, 400, 600, photo.width].filter((width) => width <= photo.width)}
+          sizes="(min-width: 50em) 10rem, 7rem"
+          loading="eager"
+        />
+      )
+    }
+    <div class="who">
+      <p>
+        {site.degree}, {site.country}<br />
+        <span class="quiet">({site.degreeNote})</span>
+      </p>
+      <p class="links">
+        <a href={site.cv}>CV (PDF)</a>
+        <a href={emailHref}>{site.email}</a>
+        <a href={site.github}>GitHub</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+  </div>
+
+  <section id="projects" aria-labelledby="projects-title" data-pages={total}>
+    <h2 id="projects-title" tabindex="-1">
+      Projects{
+        total > 1 &&
+          pages.map((_, index) => (
+            <span class="page-name" data-projects-page={index + 1}>
+              <span class="sr">,</span>
+              <span class={index ? 'quiet' : 'sr'}>
+                {' '}
+                page {index + 1} of {total}
+              </span>
+            </span>
+          ))
+      }
+    </h2>
+    {
+      pages.map((projects, index) => (
+        <div class="project-page" data-projects-page={index + 1}>
+          <ul class="projects" role="list">
+            {projects.map((project, position) => (
+              <li class:list={['project', { wide: project.data.figure.wide }]}>
+                <ProjectSummary project={project} place="list" eager={index === 0 && position < 2} />
+              </li>
+            ))}
+          </ul>
+          {total > 1 && <Pager page={index + 1} total={total} />}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="brief" id="achievements" aria-labelledby="achievements-title">
+    <h2 id="achievements-title">Achievements</h2>
+    <ul role="list">
+      {
+        achievements.map(({ text, year }) => (
+          <li>
+            {text} <span class="quiet">{year}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="brief" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <ul role="list">
+      {
+        experience.map(({ position, text, time }) => (
+          <li>
+            <strong>{position}.</strong> {text} <span class="quiet when">{time}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <script>
+    import '../scripts/project-pages.ts';
+  </script>
+</Base>

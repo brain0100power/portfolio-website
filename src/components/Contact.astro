@@ -1,0 +1,19 @@
+---
+import { site } from '../config/site.ts';
+import { emailHref } from '../lib/links.ts';
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <p class="email" style={`--chars:${site.email.length}`}>
+    <a href={emailHref}>{site.email}</a>
+  </p>
+  <div class="text">
+    <p>{site.contact}</p>
+    <p class="links">
+      <a href={site.cv}>CV (PDF)</a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </p>
+  </div>
+</section>

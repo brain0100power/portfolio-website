@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<rect width="600" height="800" fill="var(--page)"/>
+<rect width="600" height="96" fill="currentColor"/>
+<rect x="40" y="38" width="190" height="20" fill="var(--page)"/>
+<rect x="40" y="136" width="520" height="250" fill="var(--wash)"/>
+<g fill="none" stroke="currentColor" stroke-width="6"><path d="M40 340C120 330 150 210 230 220S330 330 400 270 500 160 560 175"/><path opacity=".5" d="M40 362C140 352 200 300 280 306S440 330 560 262"/></g>
+<rect x="40" y="426" width="52" height="52" fill="var(--wash)"/><rect x="116" y="430" width="260" height="16" fill="currentColor" opacity=".5"/><rect x="116" y="458" width="380" height="12" fill="var(--wash)"/>
+<rect x="40" y="510" width="52" height="52" fill="var(--accent)"/><rect x="116" y="514" width="330" height="16" fill="currentColor" opacity=".5"/><rect x="116" y="542" width="300" height="12" fill="var(--wash)"/>
+<rect x="40" y="594" width="52" height="52" fill="var(--wash)"/><rect x="116" y="598" width="220" height="16" fill="currentColor" opacity=".5"/><rect x="116" y="626" width="410" height="12" fill="var(--wash)"/>
+<rect x="40" y="678" width="52" height="52" fill="var(--wash)"/><rect x="116" y="682" width="290" height="16" fill="currentColor" opacity=".5"/><rect x="116" y="710" width="340" height="12" fill="var(--wash)"/>
+</svg>

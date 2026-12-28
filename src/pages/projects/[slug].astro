@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import KeyFigure from '../../components/KeyFigure.astro';
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import { site } from '../../config/site.ts';
+import Base from '../../layouts/Base.astro';
+import { getProjects, type Project, teamText } from '../../lib/projects.ts';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    // The next project is the following one in order; after the last comes the first.
+    props: { project, next: projects.length > 1 ? projects[(index + 1) % projects.length] : undefined },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project | undefined;
+}
+
+const { project, next } = Astro.props;
+const { title, summary, lead, description, year, topics, links } = project.data;
+const { Content, headings } = await render(project);
+const contents = headings.filter((heading) => heading.depth === 2);
+---
+
+<Base title={`${title}, ${site.name}`} description={description ?? summary} type="article" math>
+  <article>
+    <header class="title">
+      <h1>{title}</h1>
+      <p class="lead">{lead ?? summary}</p>
+      <div class="who">
+        <p>
+          {teamText(project)}, {year}.<br />
+          <span class="quiet">{topics}</span>
+        </p>
+        {
+          links.length > 0 && (
+            <p class="links">
+              {links.map((link) => (
+                <a href={link.url}>{link.label}</a>
+              ))}
+            </p>
+          )
+        }
+      </div>
+    </header>
+
+    <KeyFigure project={project} place="key" eager />
+
+    <div class="body">
+      {
+        contents.length > 1 && (
+          <nav class="contents" aria-label="On this page">
+            {contents.map((heading) => (
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            ))}
+          </nav>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    next && (
+      <section class="next" aria-labelledby="next-title">
+        <h2 id="next-title">Next project</h2>
+        <div class="project">
+          <ProjectSummary project={next} place="next" />
+        </div>
+      </section>
+    )
+  }
+  <script>
+    import '../../scripts/formulas.ts';
+  </script>
+</Base>

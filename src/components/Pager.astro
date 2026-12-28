@@ -1,0 +1,42 @@
+---
+/** Links between the pages of projects, one copy per page with that page marked. */
+interface Props {
+  page: number;
+  total: number;
+}
+
+const { page, total } = Astro.props;
+const address = (to: number) => (to === 1 ? '/#projects' : `/?projects=${to}`);
+const numbers = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+<nav class="pager" aria-label="Pages of projects">
+  <ol>
+    {
+      numbers.map((number) => (
+        <li>
+          <a href={address(number)} data-to={number} aria-current={number === page ? 'page' : undefined}>
+            <span class="sr">Page </span>
+            {number}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <p>
+    {
+      page > 1 && (
+        <a href={address(page - 1)} data-to={page - 1} rel="prev">
+          Previous
+        </a>
+      )
+    }
+    {
+      page < total && (
+        <a href={address(page + 1)} data-to={page + 1} rel="next">
+          Next
+        </a>
+      )
+    }
+  </p>
+</nav>

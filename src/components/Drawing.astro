@@ -1,0 +1,22 @@
+---
+/** A drawing from src/content/drawings/, inline, so it follows the palette and dark mode. */
+import type { ImageMetadata } from 'astro';
+import type { SvgComponent } from 'astro/types';
+
+interface Props {
+  name: string;
+  alt: string;
+  class?: string;
+}
+
+const drawings = import.meta.glob<SvgComponent & ImageMetadata>('../content/drawings/*.svg', {
+  eager: true,
+  import: 'default',
+});
+
+const { name, alt, class: className } = Astro.props;
+const Drawing = drawings[`../content/drawings/${name}.svg`];
+if (!Drawing) throw new Error(`There is no drawing '${name}' in src/content/drawings/`);
+---
+
+<Drawing class={className} role="img" aria-label={alt} style={`--ratio:${Drawing.width / Drawing.height}`} />

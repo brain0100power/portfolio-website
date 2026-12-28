@@ -1,0 +1,743 @@
+/* Every project is introduced by its one key figure. One colour in two strengths:
+   full for what is written (formulas, the email address), pale for what is shown. */
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: var(--size-root);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0 auto;
+  max-width: var(--page-max);
+  padding: 0 var(--page-margin);
+  font: var(--weight-text) var(--size-body) / var(--leading-body) var(--font-text);
+  overflow-wrap: anywhere;
+}
+/* the page colour covers the whole window, also beside the widest layout */
+html {
+  background: var(--page);
+  color: var(--text);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--size-h2);
+  letter-spacing: var(--track-heading);
+}
+img,
+svg {
+  display: block;
+}
+main:focus {
+  outline: none;
+}
+.quiet {
+  color: var(--quiet);
+  font-weight: var(--weight-text);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: var(--line);
+  text-underline-offset: var(--underline-offset);
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: var(--line-strong);
+}
+:focus-visible {
+  outline: var(--outline) solid var(--accent);
+  outline-offset: var(--outline-offset);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+}
+.links a {
+  overflow-wrap: anywhere;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(-2 * var(--section));
+  z-index: 9;
+  padding: var(--space-3) var(--space-5);
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.skip:hover {
+  color: var(--on-fill);
+}
+.skip:focus {
+  top: var(--space-4);
+}
+
+/* ---------- header ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--gap);
+  padding-top: var(--space-6);
+}
+.name {
+  font-weight: var(--weight-name);
+  font-size: var(--size-h3);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--track-name);
+  view-transition-name: name;
+}
+.name a {
+  color: inherit;
+  text-decoration: none;
+}
+.name a:hover {
+  color: var(--accent);
+}
+.home .name {
+  font-size: var(--size-display);
+  letter-spacing: var(--track-display);
+}
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-6);
+}
+.main-nav a {
+  padding: var(--space-1) 0;
+  text-decoration: none;
+}
+.main-nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line-strong);
+}
+.theme {
+  display: none;
+  place-items: center;
+  align-self: center;
+  width: var(--target);
+  height: var(--target);
+  /* the button is taller than the line of links, but must not make the header taller */
+  margin-block: calc(-1 * var(--space-2));
+  margin-inline: calc(-1 * var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.theme:hover {
+  color: var(--accent-hover);
+}
+.theme svg {
+  width: var(--icon);
+  height: var(--icon);
+}
+.js .theme {
+  display: grid;
+}
+
+/* ---------- the row: a wide and a narrow part, 58 to 42 ---------- */
+.intro,
+.title {
+  display: grid;
+  gap: var(--space-6) var(--gap);
+}
+.intro {
+  margin-top: var(--space-6);
+}
+.lead {
+  font-size: var(--size-lead);
+  line-height: var(--leading-lead);
+  text-wrap: pretty;
+  max-width: var(--measure);
+}
+.who {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.photo {
+  width: var(--photo);
+  height: auto;
+}
+
+/* ---------- fields ---------- */
+.field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: var(--field);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--wash);
+  color: var(--accent);
+}
+.field figcaption {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3);
+  font-size: var(--size-label);
+  line-height: var(--leading-label);
+}
+/* A picture uses the field well and is never cropped. --ratio is its width by its height. */
+.picture > img,
+.picture > svg {
+  width: min(100% - 2 * var(--space-6), (var(--field) - 2 * var(--field-air)) * var(--ratio));
+  height: auto;
+}
+.drawing {
+  width: calc(100% - 2 * var(--space-6));
+  max-height: calc(var(--field) - 2 * var(--field-air));
+}
+.drawing .lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--drawing-line);
+}
+.drawing .faint {
+  stroke-width: var(--drawing-faint);
+}
+.drawing .heavy {
+  stroke-width: var(--drawing-heavy);
+}
+.drawing .nodes {
+  fill: var(--page);
+  stroke: currentColor;
+  stroke-width: var(--drawing-line);
+}
+.drawing marker path {
+  fill: currentColor;
+  stroke: none;
+}
+.drawing text {
+  font: var(--drawing-text) var(--font-math);
+  fill: currentColor;
+  text-anchor: middle;
+}
+.drawing .sub {
+  font-size: var(--drawing-sub);
+}
+.formula {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.formula > span {
+  display: block;
+  width: 100%;
+  margin-top: calc(-1 * var(--space-3));
+}
+/* --em is the width of the formula in em: it is set as large as the field allows */
+.formula math {
+  font-size: var(--formula-fallback);
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is the fallback */
+  font-size: min(var(--formula-max), (100cqi - var(--space-8)) / var(--em));
+}
+
+/* ---------- list of projects ---------- */
+#projects {
+  margin-top: var(--space-8);
+  scroll-margin-top: var(--space-6);
+}
+#projects-title {
+  width: fit-content;
+  scroll-margin-top: var(--space-6);
+}
+.project-page {
+  margin-top: var(--space-5);
+}
+/* without JavaScript all pages follow each other as one list */
+html:not(.js) .project-page + .project-page {
+  margin-top: var(--space-9);
+}
+html:not(.js) :is(.pager, .page-name) {
+  display: none;
+}
+.project-page.entering {
+  animation: enter var(--time-short) var(--ease);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-9) var(--gap);
+}
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.projects > li {
+  flex: 1 1 100%;
+}
+.project .field {
+  order: -1;
+}
+.project h3 {
+  font-size: var(--size-h3);
+}
+.project h3 a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: var(--line-strong);
+}
+.project .text p {
+  margin-top: var(--space-2);
+  max-width: var(--measure);
+}
+.project .facts {
+  color: var(--quiet);
+}
+/* the whole project is one target, its text can still be selected */
+.project h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.project .text p {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+}
+.project:hover h3 a {
+  color: var(--accent);
+}
+/* the transition stands here, so that a change of theme is not animated */
+.project:hover .field {
+  background: var(--wash-hover);
+  transition: background-color var(--time-short);
+}
+.project:hover .formula {
+  background: var(--fill-hover);
+}
+.project h3 a:focus-visible {
+  outline: none;
+}
+.project h3 a:focus-visible::after {
+  outline: var(--outline) solid var(--accent);
+  outline-offset: var(--outline-offset-wide);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--gap);
+  margin-top: var(--space-8);
+}
+.pager ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.pager li a {
+  display: grid;
+  place-items: center;
+  min-width: var(--target);
+  height: var(--target);
+  padding: 0 var(--space-2);
+}
+.pager li a[aria-current] {
+  background: var(--fill);
+  color: var(--on-fill);
+  font-weight: var(--weight-heading);
+  text-decoration: none;
+}
+.pager p {
+  display: flex;
+  gap: var(--space-6);
+}
+.pager p a {
+  display: grid;
+  place-items: center;
+  height: var(--target);
+}
+
+/* ---------- achievements, experience ---------- */
+.brief {
+  margin-top: var(--section);
+  scroll-margin-top: var(--space-6);
+}
+.brief + .brief {
+  margin-top: var(--space-8);
+}
+.brief h2 {
+  font-size: var(--size-small-h);
+}
+.brief ul {
+  display: grid;
+  gap: var(--space-5) var(--gap);
+  margin-top: var(--space-3);
+}
+.brief li {
+  max-width: var(--measure);
+}
+.brief strong {
+  font-weight: var(--weight-heading);
+}
+.when {
+  white-space: nowrap;
+}
+
+/* ---------- contact: the last field ---------- */
+.contact {
+  display: grid;
+  gap: var(--space-5) var(--gap);
+  container-type: inline-size;
+  margin-top: var(--section);
+  padding: var(--space-7);
+  background: var(--fill);
+  color: var(--on-fill);
+  scroll-margin-top: var(--space-6);
+}
+.contact a {
+  color: inherit;
+}
+.contact :focus-visible {
+  outline-color: var(--on-fill);
+}
+.contact h2 {
+  font-size: var(--size-small-h);
+}
+/* --chars is the length of the address: a long one gets smaller before it breaks */
+.email {
+  --room: 100cqi;
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--track-name);
+  font-size: var(--size-h3);
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is the fallback */
+  font-size: clamp(var(--size-small-h), var(--room) / (var(--chars) * 0.6), var(--size-email-max));
+}
+.email a {
+  text-decoration-thickness: var(--line-strong);
+  text-underline-offset: var(--underline-offset-wide);
+}
+.email a:hover {
+  text-decoration-thickness: var(--line-heavy);
+}
+.contact .links {
+  margin-top: var(--space-3);
+}
+
+footer {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-8) 0 var(--space-7);
+}
+
+/* ---------- legal notice, privacy, not found ---------- */
+.plain {
+  margin-top: var(--space-8);
+  max-width: var(--measure);
+}
+.plain h1 {
+  font-size: var(--size-title);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--track-title);
+}
+.plain p {
+  margin-top: var(--space-6);
+}
+
+/* ---------- write-up ---------- */
+.title {
+  margin-top: var(--space-8);
+}
+.title h1 {
+  font-size: var(--size-title);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--track-title);
+}
+.key {
+  margin-top: var(--space-7);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--gap);
+  margin-top: var(--space-8);
+}
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+}
+.prose {
+  min-width: 0;
+  max-width: var(--measure-prose);
+  font-size: var(--size-prose);
+  line-height: var(--leading-prose);
+}
+.prose > * + * {
+  margin-top: var(--space-5);
+}
+.prose :is(h2, h3) {
+  scroll-margin-top: var(--space-6);
+}
+.prose h3 {
+  font-size: var(--size-small-h);
+}
+.prose * + :is(h2, h3) {
+  margin-top: var(--space-8);
+}
+.prose :is(ul, ol) {
+  list-style: revert;
+  padding-left: var(--space-6);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-6);
+  color: var(--quiet);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: var(--space-4) var(--space-5);
+  background: var(--wash);
+  line-height: var(--leading-body);
+}
+.prose code {
+  font-family: var(--font-code);
+  font-size: var(--size-body);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose :is(th, td) {
+  padding: var(--space-1) var(--space-4) var(--space-1) 0;
+  text-align: left;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+.shot {
+  margin-block: var(--space-7);
+}
+.shot .field.picture img {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 2 * var(--space-6));
+  max-height: calc(var(--field) - 2 * var(--field-air));
+}
+.shot figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+  color: var(--quiet);
+}
+.next {
+  margin-top: var(--section);
+}
+.next .project {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 49.99em) {
+  .field figcaption {
+    left: var(--space-3);
+  }
+  .intro.with-photo {
+    grid-template-columns: var(--photo-small) 1fr;
+    column-gap: var(--space-5);
+  }
+  .with-photo .lead {
+    grid-column: 1 / -1;
+  }
+  .with-photo .photo {
+    width: 100%;
+  }
+  .drawing {
+    width: calc(100% - 2 * var(--space-3));
+  }
+}
+
+@media (min-width: 50em) {
+  .intro,
+  .title {
+    grid-template-columns: minmax(0, 1fr) var(--narrow);
+  }
+  .title h1 {
+    grid-column: 1 / -1;
+    max-width: var(--measure-title);
+  }
+  .with-photo .who {
+    grid-row: 1;
+    grid-column: 2;
+    margin-left: calc(var(--photo) + var(--gap));
+  }
+  .with-photo .photo {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  /* two to a row; a wide figure takes three quarters of the spare width */
+  .projects > li {
+    flex: 1 1 34%;
+  }
+  .projects > .wide {
+    flex-grow: 3;
+  }
+
+  .brief ul {
+    grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
+  }
+
+  /* a figure on its own has its text beside it */
+  .projects > li:last-child:nth-child(odd),
+  .next .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--narrow);
+    gap: var(--gap);
+    align-items: end;
+  }
+  .projects > li:last-child:nth-child(odd) .field,
+  .next .project .field {
+    order: 1;
+  }
+  .next .project {
+    grid-template-columns: var(--narrow) minmax(0, 1fr);
+  }
+  .next .project .field {
+    order: -1;
+  }
+  .contact {
+    grid-template-columns: minmax(0, 1fr) calc(42% - var(--gap));
+    align-items: end;
+  }
+  .email {
+    --room: 55cqi;
+  }
+  .contact h2 {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-7);
+  }
+
+  .body {
+    grid-template-columns: minmax(var(--contents-min), 1fr) minmax(0, var(--measure-prose)) minmax(0, 1fr);
+  }
+  .contents {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    position: sticky;
+    top: var(--space-7);
+    align-self: start;
+  }
+  .prose {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 80em) {
+  /* starts at the edge of the narrow column, and grows past it rather than wrapping */
+  .main-nav {
+    min-width: var(--narrow);
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+  }
+  .theme {
+    margin-inline-end: calc(-1 * var(--space-3));
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- motion: the figure is the thread between list and project ---------- */
+::view-transition-group(*) {
+  animation-duration: var(--time-move);
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--time-short);
+}
+/* the field changes its width; its content fills it and stays centred */
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(name),
+::view-transition-new(name) {
+  height: auto;
+  object-fit: fill;
+}
+/* only when it is the way out, otherwise it would also catch the figure coming from the list */
+.next .project:is(:hover, :focus-within) .field {
+  view-transition-name: var(--figure);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must win over every component */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must win over every component */
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .field {
+    border: var(--line) solid;
+  }
+  .pager li a[aria-current] {
+    border: var(--line-strong) solid;
+  }
+}

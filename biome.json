@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!prototypes",
+      "!tools",
+      "!docs",
+      "!.claude",
+      "!public",
+      "!**/*.md",
+      "!src/config/palette.ts",
+      "!src/content/drawings"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "css": { "formatter": { "quoteStyle": "single" } },
+  "html": { "experimentalFullSupportEnabled": true },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": { "noRedundantRoles": "off" },
+      "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" }
+    }
+  }
+}

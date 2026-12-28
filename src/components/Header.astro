@@ -1,0 +1,31 @@
+---
+import { site } from '../config/site.ts';
+
+const { home } = Astro.props;
+const root = home ? '' : '/';
+---
+
+<header class:list={['top', { home }]}>
+  {
+    home ? (
+      <h1 class="name">{site.name}</h1>
+    ) : (
+      <p class="name">
+        <a href="/">{site.name}</a>
+      </p>
+    )
+  }
+  <nav class="main-nav" aria-label="Main">
+    <a href={`${root}#projects`}>Projects</a>
+    <a href={`${root}#achievements`}>Achievements</a>
+    <a href={`${root}#experience`}>Experience</a>
+    <a href="#contact">Contact</a>
+    <a href={site.cv}>CV (PDF)</a>
+    <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </nav>
+</header>

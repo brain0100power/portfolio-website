@@ -1,0 +1,68 @@
+---
+/** The one figure that introduces a project: a picture, a diagram or a formula. */
+import { Image } from 'astro:assets';
+import { toMathML } from '../lib/math.ts';
+import type { Project } from '../lib/projects.ts';
+import Drawing from './Drawing.astro';
+
+interface Props {
+  project: Project;
+  /** Where it stands: decides which size of a real picture the browser loads */
+  place: 'list' | 'next' | 'key';
+  /** Load a real picture at once, because it is visible from the start */
+  eager?: boolean;
+}
+
+const { project, place, eager = false } = Astro.props;
+const { figure } = project.data;
+const transition = `figure-${project.id}`;
+const label = place === 'key' ? (figure.pageLabel ?? figure.label) : figure.label;
+
+const sizes = {
+  list: figure.wide ? '(min-width: 50em) 58vw, 90vw' : '(min-width: 50em) 42vw, 90vw',
+  next: '(min-width: 50em) 42vw, 90vw',
+  key: '90vw',
+}[place];
+
+let formula = '';
+if (figure.type === 'formula') {
+  try {
+    formula = toMathML(figure.tex, true);
+  } catch (error) {
+    throw new Error(`LaTeX error in ${project.filePath}: ${(error as Error).message}`);
+  }
+}
+
+const styles = [
+  // The figure of the next project gets its name only on hover or focus, see global.css.
+  place === 'next' ? `--figure:${transition}` : `view-transition-name:${transition}`,
+  figure.type === 'formula' ? `--em:${figure.em}` : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<figure class:list={['field', figure.type, { key: place === 'key' }]} style={styles}>
+  {
+    figure.type === 'formula' && (
+      <span role="img" aria-label={figure.spoken}>
+        <Fragment set:html={formula} />
+      </span>
+    )
+  }
+  {figure.type === 'diagram' && <Drawing name={figure.drawing} alt={figure.alt} class="drawing" />}
+  {figure.type === 'picture' && figure.drawing && <Drawing name={figure.drawing} alt={figure.alt} />}
+  {
+    figure.type === 'picture' && figure.image && (
+      <Image
+        src={figure.image}
+        alt={figure.alt}
+        widths={[360, 640, 960, 1440, 2160, figure.image.width].filter((width) => width <= figure.image!.width)}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        style={`--ratio:${figure.image.width / figure.image.height}`}
+      />
+    )
+  }
+  {label && <figcaption>{label}</figcaption>}
+</figure>
