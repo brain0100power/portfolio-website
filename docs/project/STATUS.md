@@ -1,6 +1,6 @@
 # Status
 
-**Stage:** 1, concepts (A, B and C finished, waiting for approval 1)
+**Stage:** 1, concepts (A, B and C finished; D, between A and C, in progress)
 
 ## Done
 

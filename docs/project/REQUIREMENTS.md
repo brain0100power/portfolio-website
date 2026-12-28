@@ -10,6 +10,9 @@ It should lead to someone employing them. CV and contact are directly reachable 
 - Order of importance: who, projects, achievements, experience, contact.
 - Confirmed facts: name "Ediz Köller"; "Diplom-Informatiker" (German degree in computer science); lives in Germany.
 - Everything else (CV, projects, achievements, links, images, contact details) is a placeholder that the owner replaces later in one central place.
+- Projects are currently personal technical projects and write-ups, made alone or in a small group. Work projects may follow later. The design must not assume clients, employers or a team.
+- The Projects section is split into pages, so it stays the same length however many projects are added. Every page has its own address and works without JavaScript.
+- Project pages can contain mathematical notation in LaTeX style: inline, as separate formulas, and numbered.
 - A photo may come later. The design works with and without one, and leaves no gap without it.
 - Mini tools or demos are not required.
 - English only. No multi-language support.
