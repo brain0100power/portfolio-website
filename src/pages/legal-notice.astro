@@ -1,11 +1,23 @@
 ---
 import { site } from '../config/site.ts';
 import Base from '../layouts/Base.astro';
+import { emailHref } from '../lib/links.ts';
 ---
 
 <Base title={`Legal notice, ${site.name}`} description={`Legal notice of the website of ${site.name}.`}>
   <div class="plain">
     <h1>Legal notice</h1>
-    <p>[Placeholder: the legal notice (Impressum) with the name, postal address and contact details that the law asks for. To be completed before the launch.]</p>
+    <p>Impressum, information according to § 5 DDG</p>
+    <p>
+      {site.name}<br />
+      [Street and number]<br />
+      [Postal code and town]<br />
+      {site.country}
+    </p>
+    <p>
+      Email: <a href={emailHref}>{site.email}</a><br />
+      [Phone number, or another quick and direct way to reach you]
+    </p>
+    <p>[Draft: check and complete before the launch. docs/GUIDE.md lists what else may be needed.]</p>
   </div>
 </Base>

@@ -2,7 +2,7 @@ import { expect, test, writeUp } from './fixtures.ts';
 
 const widths = [360, 390, 768, 1024, 1440, 1920, 2560, 3840];
 
-for (const path of ['/', '/?projects=2', '/?projects=3', writeUp]) {
+for (const path of ['/', '/?projects=2', '/?projects=3', writeUp, '/projects/project-4/', '/privacy/']) {
   test(`no horizontal overflow and formulas fit their fields: ${path}`, async ({ page }) => {
     await page.goto(path);
     for (const width of widths) {
@@ -40,4 +40,15 @@ test('formulas inside a sentence do not push its lines apart', async ({ page }) 
   );
   expect(extra.length).toBeGreaterThan(0);
   for (const pixels of extra) expect(Math.abs(pixels)).toBeLessThan(3);
+});
+
+test('wide code and tables scroll in their own area and can be reached with the keyboard', async ({ page }) => {
+  await page.goto('/projects/project-4/');
+  const code = page.locator('.prose pre').first();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(code).toHaveAttribute('tabindex', '0');
+  await expect(code).toHaveAttribute('aria-label', /scrolls sideways/);
+  await expect(page.locator('.scroll table')).toHaveCount(1);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(code).not.toHaveAttribute('tabindex');
 });

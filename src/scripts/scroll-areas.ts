@@ -1,11 +1,11 @@
-/** A formula that is wider than its area can be reached with the keyboard, and only then. */
-const areas = document.querySelectorAll<HTMLElement>('.scroll');
+/** A formula, table or piece of code that is wider than its area can be reached with the keyboard, and only then. */
+const areas = document.querySelectorAll<HTMLElement>('.scroll, .prose pre');
 
 function update(area: HTMLElement): void {
   if (area.scrollWidth > area.clientWidth + 1) {
     area.tabIndex = 0;
     area.setAttribute('role', 'group');
-    area.setAttribute('aria-label', area.dataset.label ?? 'Formula, scrolls sideways');
+    area.setAttribute('aria-label', area.dataset.label ?? 'Code, scrolls sideways');
   } else {
     // Removing the attribute is not enough: some browsers make scroll areas focusable themselves.
     area.removeAttribute('tabindex');

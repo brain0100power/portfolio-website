@@ -51,4 +51,6 @@ test('the head names the page, and search engines stay away until there is a rea
   const person = await page.locator('script[type="application/ld+json"]').textContent();
   expect(JSON.parse(person!)).toEqual({ '@context': 'https://schema.org', '@type': 'Person', name: 'Ediz Köller' });
   expect((await page.request.get('/sitemap-index.xml')).status()).toBe(200);
+  const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!);
+  expect((await page.request.get(image.pathname)).headers()['content-type']).toBe('image/png');
 });

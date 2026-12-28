@@ -490,6 +490,13 @@ footer {
 .plain p {
   margin-top: var(--space-6);
 }
+.plain h2 {
+  margin-top: var(--space-8);
+  font-size: var(--size-h3);
+}
+.plain h2 + p {
+  margin-top: var(--space-3);
+}
 
 /* ---------- write-up ---------- */
 .title {
@@ -552,8 +559,6 @@ footer {
   font-size: var(--size-body);
 }
 .prose table {
-  display: block;
-  overflow-x: auto;
   border-collapse: collapse;
 }
 .prose :is(th, td) {
@@ -646,6 +651,9 @@ footer {
     grid-template-columns: minmax(0, 1fr) var(--narrow);
     gap: var(--gap);
     align-items: start;
+  }
+  .projects > .wide:last-child:nth-child(odd) {
+    grid-template-columns: var(--narrow) minmax(0, 1fr);
   }
   .projects > li:last-child:nth-child(odd) .field,
   .next .project .field {

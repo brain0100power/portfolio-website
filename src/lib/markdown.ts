@@ -1,4 +1,4 @@
-/** Plugins for Sätteri, Astro's Markdown processor: formulas and pictures in write-ups. */
+/** Plugins for Sätteri, Astro's Markdown processor: formulas, pictures and tables in write-ups. */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { SatteriProcessorOptions } from '@astrojs/markdown-satteri';
@@ -77,5 +77,15 @@ export const picturePlugin: PluginEntry = {
           data: { hProperties: { sizes: '(min-width: 50em) 43rem, 90vw' } },
         };
     context.replaceNode(node, [open, picture, close]);
+  },
+};
+
+/** A wide table scrolls in its own area, like a long formula. */
+export const tablePlugin: PluginEntry = {
+  name: 'table',
+  table(node, context) {
+    const open = { type: 'html' as const, value: '<div class="scroll" data-label="Table, scrolls sideways">' };
+    context.insertBefore(node, open);
+    context.insertAfter(node, { type: 'html' as const, value: '</div>' });
   },
 };

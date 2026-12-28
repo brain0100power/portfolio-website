@@ -89,31 +89,39 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
     }
   </section>
 
-  <section class="brief" id="achievements" aria-labelledby="achievements-title">
-    <h2 id="achievements-title">Achievements</h2>
-    <ul role="list">
-      {
-        achievements.map(({ text, year }) => (
-          <li>
-            {text} <span class="quiet when">{year}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    achievements.length > 0 && (
+      <section class="brief" id="achievements" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements</h2>
+        <ul role="list">
+          {
+            achievements.map(({ text, year }) => (
+              <li>
+                {text} <span class="quiet when">{year}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    )
+  }
 
-  <section class="brief" id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">Experience</h2>
-    <ul role="list">
-      {
-        experience.map(({ position, text, time }) => (
-          <li>
-            <strong>{position}.</strong> {text} <span class="quiet when">{time}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    experience.length > 0 && (
+      <section class="brief" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ul role="list">
+          {
+            experience.map(({ position, text, time }) => (
+              <li>
+                <strong>{position}.</strong> {text} <span class="quiet when">{time}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    )
+  }
 
   <script>
     import '../scripts/project-pages.ts';

@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { palette } from '../config/palette.ts';
 import { site } from '../config/site.ts';
+import { previewPath, previewSize } from '../lib/preview-image.ts';
 import { paletteCss, themeBootScript } from '../lib/theme.ts';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -40,6 +41,11 @@ const unpublished = new URL(site.url).hostname === 'example.com';
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={new URL(previewPath, site.url).href} />
+    <meta property="og:image:width" content={String(previewSize.width)} />
+    <meta property="og:image:height" content={String(previewSize.height)} />
+    <meta property="og:image:alt" content={`${site.name}, ${site.degree}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"

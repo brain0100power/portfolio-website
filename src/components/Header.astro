@@ -1,5 +1,6 @@
 ---
 import { site } from '../config/site.ts';
+import { achievements, experience } from '../content/history.ts';
 
 const { home } = Astro.props;
 const root = home ? '' : '/';
@@ -17,8 +18,8 @@ const root = home ? '' : '/';
   }
   <nav class="main-nav" aria-label="Main">
     <a href={`${root}#projects`}>Projects</a>
-    <a href={`${root}#achievements`}>Achievements</a>
-    <a href={`${root}#experience`}>Experience</a>
+    {achievements.length > 0 && <a href={`${root}#achievements`}>Achievements</a>}
+    {experience.length > 0 && <a href={`${root}#experience`}>Experience</a>}
     <a href="#contact">Contact</a>
     <a href={site.cv}>CV</a>
     <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">

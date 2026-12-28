@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const files = [
   'src/config/site.ts',
-  ...globSync('src/content/**/*.{md,ts}', { cwd: root }),
+  ...globSync('src/content/**/*.{md,ts}', { cwd: root }).filter((file) => !file.includes('_template')),
   'src/pages/legal-notice.astro',
   'src/pages/privacy.astro',
 ].map((file) => file.replaceAll('\\', '/'));

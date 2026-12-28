@@ -1,11 +1,42 @@
 ---
 import { site } from '../config/site.ts';
 import Base from '../layouts/Base.astro';
+import { emailHref } from '../lib/links.ts';
 ---
 
 <Base title={`Privacy, ${site.name}`} description={`Privacy information of the website of ${site.name}.`}>
   <div class="plain">
     <h1>Privacy</h1>
-    <p>[Placeholder: the privacy policy, including who hosts the site and what the host records. To be completed before the launch.]</p>
+    <p>
+      This website uses no cookies, no tracking and no content from other servers.
+      [Draft: check and complete before the launch.]
+    </p>
+
+    <h2>Who is responsible</h2>
+    <p>
+      {site.name}, [postal address], <a href={emailHref}>{site.email}</a>. More in the <a href="/legal-notice/">legal notice</a>.
+    </p>
+
+    <h2>When you visit the site</h2>
+    <p>
+      The site is hosted by [name and address of the host]. To deliver a page, the host has to process your IP address.
+      [What the host records, for how long, in which country, and on which legal basis.]
+    </p>
+
+    <h2>Light and dark mode</h2>
+    <p>
+      If you choose a mode with the button in the header, your browser stores that choice on your device under the name
+      “theme”. It is used only to show the site the way you chose and is not sent to anyone. It is removed when you choose
+      the mode of your system again, or when you delete the data of this site in your browser.
+    </p>
+
+    <h2>When you write to me</h2>
+    <p>[What happens with emails: what they are used for, how long they are kept, and which email provider is used.]</p>
+
+    <h2>Your rights</h2>
+    <p>
+      [Your visitors' rights under the GDPR: access, correction, deletion, restriction, objection, data portability, and
+      complaint to a supervisory authority, with the name of the one responsible for you.]
+    </p>
   </div>
 </Base>

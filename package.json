@@ -24,8 +24,9 @@
     "dev": "astro dev",
     "build": "astro build --force && node src/checks/fonts.ts --warn",
     "preview": "astro preview",
-    "check": "astro check && biome check . && node src/checks/contrast.ts && astro build --force && node src/checks/fonts.ts",
+    "check": "astro check && biome check . && node src/checks/contrast.ts && node src/checks/preview-image.ts && astro build --force && node src/checks/fonts.ts",
     "test": "astro build --force && playwright test",
+    "preview-image": "node src/checks/preview-image.ts --write",
     "placeholders": "node src/checks/placeholders.ts"
   }
 }

@@ -162,7 +162,7 @@ mtable.tml-jot > mtr > mtd {
   overflow-y: hidden;
   padding: var(--space-3) 0;
 }
-/* a soft edge where the formula continues; formulas.ts gives only those a tabindex */
+/* a soft edge where the formula continues; scroll-areas.ts gives only those a tabindex */
 .scroll[tabindex] {
   background:
     linear-gradient(to right, var(--page) 40%, transparent) left / var(--soft-cover) 100% local,

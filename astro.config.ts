@@ -2,7 +2,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { site } from './src/config/site.ts';
-import { mathPlugin, picturePlugin } from './src/lib/markdown.ts';
+import { mathPlugin, picturePlugin, tablePlugin } from './src/lib/markdown.ts';
 
 export default defineConfig({
   site: site.url,
@@ -17,6 +17,9 @@ export default defineConfig({
     // Code is shown in the colours of the site; a highlighting theme would bring its own.
     syntaxHighlight: false,
     // rawHtml: formulas count as text, for example in the list of contents.
-    processor: satteri({ features: { math: true, rawHtml: true }, mdastPlugins: [picturePlugin, mathPlugin] }),
+    processor: satteri({
+      features: { math: true, rawHtml: true },
+      mdastPlugins: [picturePlugin, mathPlugin, tablePlugin],
+    }),
   },
 });

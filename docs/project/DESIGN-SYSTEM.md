@@ -58,7 +58,7 @@ Text lines end at 34em; the text of a write-up at 43rem.
 - `--field` `clamp(15.5rem, 45vw, 21rem)`: the one height of all key figures in the list.
 - `--field-key` 32rem: height of a picture or diagram at the head of its project page, from 50em up, so that opening a project shows more. Formulas keep `--field`.
 - One breakpoint for layout: 50em. Below it, one column. A second one at 85em only aligns the header navigation with the narrow column.
-- Rows are 58 to 42. A wide and a narrow figure share a row; the author marks which is wide. Two of the same kind share it equally. A figure on its own in the last row has its text beside it.
+- Rows are 58 to 42. A wide and a narrow figure share a row; the author marks which is wide. Two of the same kind share it equally. A figure on its own in the last row has its text beside it and keeps its wide or narrow width.
 - Square corners, no shadows, no borders, no gradients except the soft edge of scrolling formulas.
 
 ## Components
@@ -69,6 +69,8 @@ Text lines end at 34em; the text of a write-up at 43rem.
 - **Pages of projects:** four per page. Below the list: page numbers left, "Previous" and "Next" right, each always in its own place. Each control is a link with a real address (`/?projects=2`), so it can be opened in a new tab. A plain click changes the list in place, updates the address, brings the "Projects" heading into view if it is not visible, and moves keyboard focus to the heading, which names the page ("Projects, page 2 of 3", the page part visually quiet). Back and forward work. Opening such an address shows the right page from the first paint. Without JavaScript all projects are listed and the pager is not shown. With four or fewer projects there is no pager.
 - **Write-up:** title, summary, facts and links, key figure across the full width, then text with a list of contents beside it (sticky on wide screens), the next project, contact. Without a list of contents the text starts at the left margin.
 - **Formulas:** inline, separate, numbered (pale background, number at the right, can be linked), aligned derivations. Wide ones scroll in their own area, reachable by keyboard only when they really scroll.
+- **Code and tables in a write-up:** code on wash in the system's monospace font, without syntax colours; tables without lines. Both scroll in their own area like wide formulas.
+- **Preview image for shared links:** name and degree on fill, 1200 × 630, drawn by `npm run preview-image` from `site.ts` and `palette.ts`.
 - **Achievements, Experience:** short columns, date at the end on its own line, in quiet. Never a table with dates on the left.
 - **Contact:** fill field on every page, large email address that shrinks before it breaks.
 - **Focus:** 3px outline in accent, offset 4px (on-fill colour inside fill fields).
