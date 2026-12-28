@@ -4,9 +4,9 @@ year: 2026
 order: 1
 team: alone
 topics: "Cryptanalysis, lattices, Python"
-summary: "PQES is a post-quantum encryption scheme proposed in 2025. I showed that anyone can read its messages using only the public key, within milliseconds."
-lead: "PQES is an encryption and signature scheme from a 2025 paper. The paper claims strong security, also against quantum computers. I found two attacks that need nothing but the public key: one tells which of two messages was sent, the other reads any message."
-description: "Two attacks on the PQES encryption scheme that read messages from the public key alone."
+summary: "PQES is a post-quantum encryption scheme proposed in 2025. I showed that its messages can be read from the public key alone, by solving a closest-point problem in a two-dimensional lattice."
+lead: "PQES is a signcryption scheme from 2025 that claims IND-CCA2 security against quantum adversaries. A passive attacker can test guesses against its ciphertexts and recover any plaintext with a two-dimensional lattice reduction."
+description: "Two attacks on the PQES encryption scheme: a passive distinguisher and plaintext recovery via a closest vector problem in dimension two."
 links:
   - label: "Source code"
     url: "https://github.com/brain0100power/PQES-Kara-et-al"
@@ -15,55 +15,106 @@ links:
 figure:
   type: diagram
   drawing: lattice
-  alt: "A regular grid of dots. A cross marks a spot given by the ciphertext. One dot, circled, lies right next to the cross; all other dots are much farther away."
+  alt: "A two-dimensional lattice drawn as a grid of dots. A cross marks the target point given by the ciphertext. One dot, circled, lies right next to the cross; all other dots are much farther away."
   wide: true
 ---
 
 ## The scheme
 
-PQES was proposed by Kara, Hammoudeh, Alamri and Alamri in the journal *Sensors* in 2025. At its heart, encrypting a message is one line of arithmetic:
+PQES was proposed by Kara, Hammoudeh, Alamri and Alamri in *Sensors* in 2025. It works with single large integers instead of the vectors and matrices of usual lattice schemes. The receiver has a private key $(s, e)$ and a public key $(a, b)$ with
 
 $$
-u = r_1\,(a-m) \bmod p
+b = a s + e \bmod p .
 $$
 
-Here $m$ is the message, written as a number, $a$ is part of the receiver's public key, and $r_1$ is a secret number that the sender picks at random for every message. "mod $p$" means: keep only the remainder after dividing by $p$, a fixed prime number with 995 binary digits. It works like a clock that starts again at 0 after 12, so every result lies between 0 and $p$. The ciphertext has a second part, which the attacks don't need.
-
-The weak point is $r_1$. To decrypt, the receiver gets $r_1$ back with an ordinary division, and that only works if $r_1$ is much smaller than $p$. The paper keeps it below a prime with 257 binary digits. That is huge by everyday standards, but next to $p$ it is tiny: smaller by a factor of about $2^{738}$.
-
-The example below uses small numbers so you can follow it: $p = 1{,}000{,}003$, the public number $a = 566{,}199$, messages from 0 to 255, and $r_1$ from 1 to 20. The sender encrypts $m = 170$ with $r_1 = 13$ and sends $u = 358{,}356$.
-
-## Checking a guess
-
-Suppose an attacker has a guess for the message. They can turn the equation around and compute which $r_1$ the guess would need:
+To encrypt a message $m$, the sender picks $r_1$ and $r_2$ and computes
 
 $$
-r_1 = u\,(a-m)^{-1} \bmod p
+u = r_1\,(a - m) \bmod p, \qquad v = r_1\,(b + r_2) \bmod p .
 $$
 
-Since $p$ is prime, every number except 0 has an inverse in this clock arithmetic, so the division always works. For the right guess, the result is the real $r_1$, which is small. For a wrong guess, it is a number that looks random and lies anywhere between 0 and $p$. In the example, the guess 170 gives 13, but the guess 171 gives 651,829. At the real sizes, a wrong guess passes as small only by a fluke, with a chance of roughly 1 in $2^{738}$.
+At the sizes in the paper, $p$ is a prime of 995 bits, messages have 200 bits, and $r_1$, $r_2$ are reduced modulo a second prime $p'$ of 257 bits. The paper derives them from the signature. For the attacks, all that counts is that $r_1 < p'$.
 
-The paper proves a security notion called IND-CCA2. Roughly, it says: an attacker who chooses two messages cannot tell which of the two was encrypted, even if the receiver decrypts other messages for them. This check tells them right away, without any help. In my tests it picked the right message 1,000 times out of 1,000.
+That bound is not an accident: decryption depends on it. Since $b - a s \equiv e$, the receiver computes
 
-## Reading any message
+$$
+d = v - u s \bmod p = r_1\,(e + r_2 + m s) \bmod p .
+$$
 
-Guessing only helps when there are few possible messages. A real message block has 200 bits, so there are $2^{200}$ of them, far too many to try. The second attack doesn't guess at all. It uses the fact that the product $r_1 m$ is small as well.
+It then reads $r_1$ off as the integer quotient $\lfloor d / e \rfloor$. The remainder is $r_1 (r_2 + m s)$; after dividing out $r_1$, an integer division by $s$ gives $m$. Integer division only gives these values if the reduction modulo $p$ never wrapped around, that is, if $r_1 (e + r_2 + m s) < p$ holds over the integers. So $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks build on this, and both use only $a$ and $u$.
 
-In the example, multiply $a$ by $r_1 = 13$ and take the remainder: the result is 360,566, only 2,210 above $u$, and $2{,}210 = 13 \cdot 170$. This always happens: on the clock, $r_1 a$ lands just $r_1 m$ after $u$. So the attacker looks for a small multiplier whose multiple of $a$ lands just after $u$. In the example, one can try all 20 multipliers, and only 13 lands close. At the real sizes there are $2^{257}$ multipliers, again far too many.
+The example below and in the picture uses toy sizes: $p = 1{,}000{,}003$, $a = 566{,}199$, messages $m < 256$ and $1 \le r_1 \le 20$. Encrypting $m = 170$ with $r_1 = 13$ gives $u = 358{,}356$.
 
-## The grid
+## Testing a guess
 
-The trick is to draw every multiplier $r$ as a point. How far right the point lies depends on $r$. How far up it lies is where $r a$ lands, plus or minus any number of full turns of the clock. Adding two such points gives another one, so together they form a regular grid. The picture at the top of the page shows it for the example numbers.
+Given a candidate plaintext $m'$, solve the equation for $r_1$:
 
-The ciphertext marks one spot in this picture, the cross. The point for the real $r_1$, circled, lies right next to it. At the real sizes it is at most $2^{458}$ away, while the grid points are about $2^{597}$ apart. So reading the message comes down to one question: which grid point is closest to the cross? From that point's position, the attacker reads off $r_1$ and $r_1 m$, and divides to get $m$.
+$$
+r' = u\,(a - m')^{-1} \bmod p .
+$$
 
-To make the two directions comparable, the first one is stretched by the number of possible messages. Then the answer is close in both directions, not just in one.
+The inverse exists because $p$ is prime. If $m' = m$, then $r' = r_1 < p'$. Otherwise
 
-Finding the closest grid point is believed to be hard when the grid has hundreds of dimensions, and modern post-quantum encryption relies on that. The paper says that such lattice attacks "do not apply to PQES". But this grid has only two dimensions, and there the problem is easy. An algorithm by Lagrange and Gauss, a two-dimensional cousin of Euclid's algorithm for the greatest common divisor, turns the skewed grid into one with short, almost square cells. After that, rounding and a short search find the closest point.
+$$
+r' = r_1 \cdot \frac{a - m}{a - m'} \bmod p ,
+$$
 
-## What came out
+so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance, which happens for about one in $p / p' \approx 2^{738}$ values. In the example, $m' = 170$ gives 13, and $m' = 171$ gives 651,829.
 
-- Both attacks use only the public key and the first part of the ciphertext. They need neither the private key nor any help from the receiver.
-- At the paper's sizes, the second attack read 1,000 random messages out of 1,000, each under a fresh key, in about 1.4 milliseconds per 64-byte message on my computer.
-- It is not luck. For a random public key, the chance that some other grid point is closer than the right one is below $2^{-275}$. For any given key, this can also be checked directly.
-- My code implements the encryption, with $r_1$ drawn at random. In the paper, $r_1$ is derived from the signature, but it stays below the same bound, and that bound is all the attacks use. They are about keeping messages secret. They say nothing about whether the signatures can be forged.
+This breaks indistinguishability in its weakest form. The attacker chooses two messages, receives the encryption of one of them, and can tell which one it was, with no oracle at all. IND-CCA2, which the paper claims in Theorem 1, only gives the attacker more power, so it cannot hold either.
+
+## From the ciphertext to a lattice
+
+With $2^{200}$ possible messages, guessing doesn't help, so recovering an unknown plaintext needs more. Write $A = a \bmod p$ and $M = 2^{200}$. The congruence $u \equiv r_1 (A - m)$ means that, for some integer $k$,
+
+$$
+A r_1 - k p - u = r_1 m .
+$$
+
+That is one equation with three unknowns $r_1$, $k$ and $m$. But it is linear in $r_1$ and $k$, and the right side is small: $r_1 m < 2^{457}$, while $u$ and $p$ have 995 bits. Equations of this kind, linear with a small error, are what lattices are good at. Take the lattice
+
+$$
+L = \left\{ \begin{pmatrix} M x \\ A x + p y \end{pmatrix} : x, y \in \mathbb{Z} \right\} .
+$$
+
+Choosing $x = r_1$ and $y = -k$ gives a point of $L$, and by the equation above it lies close to the public target $t = (0, u)$:
+
+$$
+w = \begin{pmatrix} M r_1 \\ A r_1 - k p \end{pmatrix} = \begin{pmatrix} M r_1 \\ u + r_1 m \end{pmatrix}, \qquad w - t = \begin{pmatrix} M r_1 \\ r_1 m \end{pmatrix} .
+$$
+
+The factor $M$ is a balancing trick. Without it, the error $(r_1, r_1 m)$ lies in a thin box of $2^{257}$ by $2^{457}$. Stretching the first axis by $M$ turns that box into a square of side $2^{457}$. The error gets no longer, but the lattice points move apart, so $w$ stands out more clearly.
+
+Why should $w$ be the closest lattice point to $t$, and not just one of many close ones? The lattice has determinant $M p \approx 2^{1194}$, the area each point takes up. For a random $A$ the lattice typically has no unusually short vectors, so neighbouring points are about $\sqrt{M p} \approx 2^{597}$ apart. The target lies within $2^{458}$ of $w$, about $2^{139}$ times closer than to any other point. Without the stretching, the spacing would be about $\sqrt{p} \approx 2^{497}$ and the margin only $2^{40}$. Finding the closest vector $w$ therefore gives $r_1 = (w - t)_1 / M$ and $m = (w - t)_2 / r_1$.
+
+The paper states that lattice attacks "do not apply to PQES", since the scheme has no high-dimensional structure. That is the point: the closest vector problem is hard in high dimensions, but this lattice has dimension two, where it can be solved exactly in polynomial time.
+
+## Solving it in two dimensions
+
+The basis $(M, A)$, $(0, p)$ is very skewed: both vectors are far longer than the spacing of the lattice. Lagrange–Gauss reduction fixes that. It works like Euclid's algorithm on vectors. Keep $b_1$ the shorter vector, subtract from $b_2$ the integer multiple of $b_1$ that makes it shortest, swap, and repeat until $b_2$ no longer gets shorter than $b_1$. As in Euclid's algorithm, the vectors shrink quickly, and the number of steps grows only with the bit length. Here `dot` is the inner product, and `round_div` divides and rounds to the nearest integer:
+
+```python
+def lagrange_reduce(b1, b2):
+    if dot(b1, b1) > dot(b2, b2):
+        b1, b2 = b2, b1
+    while True:
+        q = round_div(dot(b1, b2), dot(b1, b1))
+        b2 = (b2[0] - q * b1[0], b2[1] - q * b1[1])
+        if dot(b2, b2) >= dot(b1, b1):
+            return b1, b2
+        b1, b2 = b2, b1
+```
+
+The result is a basis of two short vectors that are nearly orthogonal: their angle lies between 60° and 120°, because $|\langle b_1, b_2 \rangle| \le \lVert b_1 \rVert^2 / 2$ when the loop stops. In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
+
+In the example, five reduction steps turn $(256, 566{,}199)$ and $(0, 1{,}000{,}003)$ into $(13{,}568, 8{,}457)$ and $(-7{,}680, 14{,}081)$. Both have length about $16{,}000 = \sqrt{256 \cdot 1{,}000{,}003}$, the spacing estimated above. The target $(0, 358{,}356)$ has coefficients $10.75$ and $18.99$. Rounding them to 11 and 19 gives $w = (3{,}328, 360{,}566)$, the circled point in the picture, and
+
+$$
+w - t = (3{,}328,\ 2{,}210) = (256 \cdot 13,\ 13 \cdot 170),
+$$
+
+which gives $r_1 = 13$ and $m = 170$.
+
+## Result
+
+[The repository](https://github.com/brain0100power/PQES-Kara-et-al) implements PQES encryption with the paper's parameter sizes, the distinguisher and the plaintext recovery. Both attacks need nothing but the public value $a$ and the first ciphertext component $u$. They do not use the private key or any decryption oracle, and they work just as well for a classical attacker as for a quantum one. Recovering a 64-byte message takes about 1.4 milliseconds on my computer. The attacks concern confidentiality only; they say nothing about the signatures.

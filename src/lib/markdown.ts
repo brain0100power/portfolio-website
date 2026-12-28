@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { SatteriProcessorOptions } from '@astrojs/markdown-satteri';
+import { newTabNote, opensNewTab } from './links.ts';
 import { equationHtml, toMathML } from './math.ts';
 
 type PluginEntry = NonNullable<SatteriProcessorOptions['mdastPlugins']>[number];
@@ -87,5 +88,18 @@ export const tablePlugin: PluginEntry = {
     const open = { type: 'html' as const, value: '<div class="scroll" data-label="Table, scrolls sideways">' };
     context.insertBefore(node, open);
     context.insertAfter(node, { type: 'html' as const, value: '</div>' });
+  },
+};
+
+/** A link in a write-up to another site or to a PDF opens in a new tab, like the other links of the site. */
+export const linkPlugin: PluginEntry = {
+  name: 'link',
+  link(node, context) {
+    if (!opensNewTab(node.url)) return;
+    context.replaceNode(node, {
+      ...node,
+      data: { hProperties: { target: '_blank', rel: 'noopener' } },
+      children: [...node.children, { type: 'html', value: `<span class="sr">${newTabNote}</span>` }],
+    });
   },
 };

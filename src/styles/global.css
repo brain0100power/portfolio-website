@@ -503,21 +503,25 @@ footer {
 
 /* ---------- write-up ---------- */
 .title {
-  margin-top: var(--space-8);
+  margin-top: var(--space-7);
+  row-gap: var(--space-5);
 }
 .title h1 {
-  font-size: var(--size-title);
+  font-size: var(--size-title-project);
   line-height: var(--leading-tight);
   letter-spacing: var(--track-title);
 }
+.title .lead {
+  font-size: var(--size-lead-project);
+}
 .key {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
 }
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6) var(--gap);
-  margin-top: var(--space-8);
+  margin-top: var(--space-7);
 }
 .contents {
   display: flex;
@@ -531,7 +535,10 @@ footer {
   line-height: var(--leading-prose);
 }
 .prose > * + * {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
+}
+.prose h2 {
+  font-size: var(--size-h3);
 }
 .prose :is(h2, h3) {
   scroll-margin-top: var(--space-6);
@@ -540,7 +547,7 @@ footer {
   font-size: var(--size-small-h);
 }
 .prose * + :is(h2, h3) {
-  margin-top: var(--space-8);
+  margin-top: var(--space-7);
 }
 .prose :is(ul, ol) {
   list-style: revert;
@@ -588,7 +595,7 @@ footer {
   color: var(--quiet);
 }
 .next {
-  margin-top: var(--section);
+  margin-top: var(--space-9);
 }
 .next .project {
   margin-top: var(--space-5);

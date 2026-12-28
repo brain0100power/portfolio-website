@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import KeyFigure from '../../components/KeyFigure.astro';
+import Link from '../../components/Link.astro';
 import ProjectSummary from '../../components/ProjectSummary.astro';
 import { site } from '../../config/site.ts';
 import Base from '../../layouts/Base.astro';
@@ -40,7 +41,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
           links.length > 0 && (
             <p class="links">
               {links.map((link) => (
-                <a href={link.url}>{link.label}</a>
+                <Link href={link.url}>{link.label}</Link>
               ))}
             </p>
           )

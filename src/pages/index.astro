@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Link from '../components/Link.astro';
 import Pager from '../components/Pager.astro';
 import ProjectSummary from '../components/ProjectSummary.astro';
 import { site } from '../config/site.ts';
@@ -23,6 +24,7 @@ if (site.photo && !photo) throw new Error(`There is no photo '${site.photo}' in 
 const title = `${site.name}, ${site.degree}`;
 const description = `Technical projects and write-ups by ${site.name}, ${site.degree} (${site.degreeNote}), ${site.country}.`;
 const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name });
+
 ---
 
 <Base title={title} description={description} home math>
@@ -52,8 +54,8 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
       </p>
       <p class="links">
         <a href={emailHref}>{site.email}</a>
-        <a href={site.github}>GitHub</a>
-        <a href={site.linkedin}>LinkedIn</a>
+        <Link href={site.github}>GitHub</Link>
+        <Link href={site.linkedin}>LinkedIn</Link>
       </p>
     </div>
   </div>

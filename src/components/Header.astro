@@ -1,6 +1,7 @@
 ---
 import { site } from '../config/site.ts';
 import { achievements, experience } from '../content/history.ts';
+import Link from './Link.astro';
 
 const { home } = Astro.props;
 const root = home ? '' : '/';
@@ -21,7 +22,7 @@ const root = home ? '' : '/';
     {achievements.length > 0 && <a href={`${root}#achievements`}>Achievements</a>}
     {experience.length > 0 && <a href={`${root}#experience`}>Experience</a>}
     <a href="#contact">Contact</a>
-    <a href={site.cv}>CV</a>
+    <Link href={site.cv}>CV</Link>
     <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>

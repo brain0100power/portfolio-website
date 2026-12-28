@@ -54,3 +54,30 @@ test('the head names the page, and search engines stay away until there is a rea
   const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!);
   expect((await page.request.get(image.pathname)).headers()['content-type']).toBe('image/png');
 });
+
+test('links to other sites and to PDFs open in a new tab and say so; links within the site do not', async ({
+  page,
+}) => {
+  for (const path of ['/', '/projects/pqes/']) {
+    await page.goto(path);
+    const links = await page.locator('a[href]').evaluateAll((anchors) =>
+      anchors.map((a) => ({
+        href: a.getAttribute('href') ?? '',
+        target: a.getAttribute('target'),
+        rel: a.getAttribute('rel'),
+        note: a.querySelector('.sr')?.textContent ?? null,
+      })),
+    );
+    const outside = links.filter(({ href }) => /^https?:\/\//.test(href) || /\.pdf$/.test(href));
+    // The home page links to other sites only once GitHub, LinkedIn and the CV are filled in.
+    if (path !== '/') expect(outside.length, path).toBeGreaterThan(0);
+    for (const link of links) {
+      const newTab = outside.includes(link);
+      expect(link.target, `${path}: ${link.href}`).toBe(newTab ? '_blank' : null);
+      if (newTab) {
+        expect(link.rel, link.href).toBe('noopener');
+        expect(link.note, link.href).toBe(' (opens in a new tab)');
+      }
+    }
+  }
+});

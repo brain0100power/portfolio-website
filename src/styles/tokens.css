@@ -20,8 +20,10 @@
   --size-root: clamp(1rem, 0.5rem + 0.65vw, 2.5rem);
   --size-display: clamp(2.9rem, 13.5vw, 4.25rem);
   --size-title: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+  --size-title-project: clamp(1.875rem, 1.2rem + 2.2vw, 2.625rem);
   --size-h2: 1.75rem;
   --size-lead: 1.5rem;
+  --size-lead-project: 1.3125rem;
   --size-h3: 1.5rem;
   --size-small-h: 1.25rem;
   --size-prose: 1.0625rem;
@@ -38,7 +40,7 @@
   --leading-label: 1.3;
   --leading-lead: 1.4;
   --leading-body: 1.55;
-  --leading-prose: 1.65;
+  --leading-prose: 1.6;
 
   --track-display: -0.035em;
   --track-title: -0.025em;
@@ -67,7 +69,7 @@
   /* the one height all key figures share */
   --field: clamp(15.5rem, 45vw, 21rem);
   /* pictures and diagrams at the head of a project page, on wide windows */
-  --field-key: 32rem;
+  --field-key: 22rem;
   --field-air: var(--space-7);
 
   --target: 2.75rem;
@@ -107,6 +109,7 @@
 @media (max-width: 49.99em) {
   :root {
     --size-lead: 1.3125rem;
+    --size-lead-project: 1.1875rem;
     --section: 4.5rem;
     --drawing-text: 27px;
     --drawing-sub: 19px;

@@ -37,3 +37,9 @@
 ## 2026-12-28, on the legal pages
 
 - Legal notice and privacy must not be reachable on the website for now; the files may stay. The information in them is too sensitive. May add them later if required.
+
+## 2026-12-28, on the first project and the project page
+
+- Project pages took too much space for their content; the same content should take slightly less space. The home page stays as it is.
+- Links to other sites (source code, paper, LinkedIn) and the CV PDF open in a new tab.
+- The PQES write-up was not technical enough. Audience: computer scientists. Technical, intuitive, every non-obvious step justified, but no rigorous derivations and no success bounds: just the attack.
