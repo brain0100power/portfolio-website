@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="drawing" viewBox="0 0 700 410">
+<defs><marker id="tip-plot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 10 5 0 9.2z"/></marker></defs>
+<g class="lines faint" stroke-dasharray="2 6"><path d="M110 40V350M210 40V350M310 40V350M410 40V350M510 40V350M610 40V350M90 340H630M90 240H630M90 140H630M90 40H630"/></g>
+<g class="lines"><path d="M90 40V350H630M110 350v7M210 350v7M310 350v7M410 350v7M510 350v7M610 350v7M90 340h-7M90 240h-7M90 140h-7M90 40h-7"/></g>
+<g class="names"><text x="110" y="382">−2 000</text><text x="210" y="382">−1 000</text><text x="310" y="382">0</text><text x="410" y="382">1 000</text><text x="510" y="382">2 000</text><text x="610" y="382">3 000</text><text x="76" y="347" style="text-anchor:end">71 000</text><text x="76" y="247" style="text-anchor:end">72 000</text><text x="76" y="147" style="text-anchor:end">73 000</text><text x="76" y="47" style="text-anchor:end">74 000</text></g>
+<g class="names"><text x="642" y="357" style="text-anchor:start">𝑀𝑥</text><text x="90" y="26" style="text-anchor:start">𝐴𝑥 + 𝑝𝑦</text></g>
+<g fill="currentColor"><circle cx="110" cy="305" r="5"/><circle cx="220.4" cy="243.4" r="5"/><circle cx="161.2" cy="131.5" r="5"/><circle cx="390" cy="293.7" r="5"/><circle cx="330.8" cy="181.8" r="5"/><circle cx="271.6" cy="69.9" r="5"/><circle cx="500.4" cy="232.1" r="5"/><circle cx="441.2" cy="120.2" r="5"/><circle cx="610.8" cy="170.5" r="5"/><circle cx="551.6" cy="58.6" r="5"/></g>
+<g class="lines" marker-end="url(#tip-plot)"><path d="M343 175L434.2 124.1"/><path d="M324.3 169.4L275.3 77"/></g>
+<g class="lines"><circle cx="330.8" cy="181.8" r="12"/><path class="heavy" d="M302 188.1l16 16M318 188.1l-16 16"/></g>
+<g class="names"><text x="290" y="222.1">𝑡</text><text x="352.8" y="211.8">𝑤</text><text x="447.2" y="106.2">𝑏<tspan class="sub" dy="6">1</tspan></text><text x="247.6" y="71.9">𝑏<tspan class="sub" dy="6">2</tspan></text></g>
+</svg>

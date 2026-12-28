@@ -62,7 +62,16 @@ export const picturePlugin: PluginEntry = {
   paragraph(node, context) {
     const [image, ...others] = node.children;
     if (image?.type !== 'image' || others.length) return;
-    const caption = image.title ? `<figcaption>${escapeHtml(image.title)}</figcaption>` : '';
+    // The caption may hold formulas between single dollar signs, like the text.
+    const captionHtml = (image.title ?? '')
+      .split(/(\$[^$]+\$)/)
+      .map((part) =>
+        /^\$[^$]+\$$/.test(part)
+          ? inFile(context.fileURL, part, () => toMathML(part.slice(1, -1), false))
+          : escapeHtml(part),
+      )
+      .join('');
+    const caption = image.title ? `<figcaption>${captionHtml}</figcaption>` : '';
     const open = { type: 'html' as const, value: '<figure class="shot"><div class="field picture">' };
     const close = { type: 'html' as const, value: `</div>${caption}</figure>` };
     const picture = image.url.startsWith('drawing:')

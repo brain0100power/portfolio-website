@@ -69,7 +69,7 @@ Each condition then makes one step of decryption work:
 
 Together the conditions force $p > p' e > p'^2 M s$, so $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks exploit this, and only use $a$ and $u$.
 
-The example below and in the picture uses toy sizes that meet all of these conditions, and also (c4), $p < a$, from the same section: $p = 100\,003$, $p' = 17$, messages of 4 bits ($M = 16$), the private key $s = 19$, $e = 5\,501$, and the public $a = 159\,434$. Encrypting $m = 11$ with $r_1 = 13$ and $r_2 = 5$ gives $u = 72\,439$. Decryption finds $d = 74\,295 = 13 \cdot 5\,501 + 2\,782$, then $2\,782 = 13 \cdot 214$ and $214 = 11 \cdot 19 + 5$. The quotients are $r_1 = 13$ and $m = 11$, and the last remainder is $r_2 = 5$.
+The example below uses smaller sizes than the proposed scheme, but it meets all of the conditions: $p = 100\,003$, $p' = 17$, messages of 4 bits ($M = 16$), the private key $s = 19$, $e = 5\,501$, and the public $a = 159\,434$. Encrypting $m = 11$ with $r_1 = 13$ and $r_2 = 5$ gives $u = 72\,439$. Decryption finds $d = 74\,295 = 13 \cdot 5\,501 + 2\,782$, then $2\,782 = 13 \cdot 214$ and $214 = 11 \cdot 19 + 5$. The quotients are $r_1 = 13$ and $m = 11$, and the last remainder is $r_2 = 5$.
 
 ## Testing a guess
 
@@ -143,13 +143,15 @@ $$
 
 In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
 
-In the example, $A = a \bmod p = 59\,431$, and five reduction steps turn $(16, 59\,431)$ and $(0, 100\,003)$ into $(1\,104, 616)$ and $(-592, 1\,119)$. Both have length about $1\,265 \approx \sqrt{16 \cdot 100\,003}$, the spacing estimated above. The target $(0, 72\,439)$ has coefficients $26.80$ and $49.98$. Rounding them to 27 and 50 gives $w = (208, 72\,582)$, the circled point in the picture, and
+In the example, $A = a \bmod p = 59\,431$, and five reduction steps turn $(16, 59\,431)$ and $(0, 100\,003)$ into $(1\,104, 616)$ and $(-592, 1\,119)$. Both have length about $1\,265 \approx \sqrt{16 \cdot 100\,003}$, the spacing estimated above. The target $(0, 72\,439)$ has coefficients $26.80$ and $49.98$. Rounding them to 27 and 50 gives $w = (208, 72\,582)$, circled in the figure below, and
 
 $$
 w - t = (208,\ 143) = (16 \cdot 13,\ 13 \cdot 11),
 $$
 
 which gives $r_1 = 13$ and $m = 11$.
+
+![The lattice of the example near the target, in a coordinate system with the first coordinate M x from minus 2 000 to 3 000 and the second coordinate A x plus p y from 71 000 to 74 000. Eleven lattice points form a slightly rotated square grid with a spacing of about 1 265. A cross marks the target t at (0, 72 439). The lattice point w at (208, 72 582), right next to it, is circled. Two arrows start at w: the reduced basis vectors b1 and b2.](drawing:lattice-plot "The lattice of the example around the target. Cross: the target $t = (0, 72\\,439)$ given by the ciphertext. Circled: the closest lattice point $w = (208, 72\\,582)$, which gives $r_1 = 13$ and $m = 11$. Arrows: the reduced basis vectors $b_1 = (1\\,104, 616)$ and $b_2 = (-592, 1\\,119)$. Both axes have the same scale, so distances are true.")
 
 ## Result
 

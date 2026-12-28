@@ -65,6 +65,8 @@ Draw diagrams with `currentColor`, `var(--page)` and `var(--wash)`, so they foll
 
 In the text, a picture on its own line becomes a figure; the title is its caption:
 `![What it shows](./images/screenshot.png "Caption")`. `##` headings make the list of contents.
+A caption may contain formulas between single dollar signs. Markdown removes one backslash before a
+punctuation mark there, so write `\\,` for a thin space in a caption (`$72\\,439$`), not `\,`.
 
 Code stands between lines of three backticks and tables are written with `|`; `project-4.md` shows both.
 

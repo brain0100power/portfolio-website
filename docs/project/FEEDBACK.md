@@ -51,3 +51,8 @@
 
 - The owner wants the photo of concept D (`?photo`); choosing D included it. Until there is a photo, a placeholder stands in its place.
 - The design of the write-ups is accepted; the owner still reviews the PQES text.
+
+## 2026-12-28, on the example figure
+
+- The toy example must satisfy all of the paper's conditions (c1 to c4): now 4-bit messages, p = 100 003, p' = 17.
+- The text referred to "the picture" (the head figure), which the owner could not find. Wanted: a separate figure where the text needs it, with a coordinate system that shows real coordinates and markings that say what the important points mean. Not a copy of the head figure.

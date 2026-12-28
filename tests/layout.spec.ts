@@ -61,3 +61,10 @@ test('the photo has its place in the introduction, as a placeholder until there 
   const box = await photo.boundingBox();
   expect(box && Math.abs(box.width / box.height - 0.8)).toBeLessThan(0.01);
 });
+
+test('a caption can hold formulas, set like those in the text', async ({ page }) => {
+  await page.goto('/projects/pqes/');
+  const caption = page.locator('figure.shot figcaption').first();
+  await expect(caption.locator('math')).not.toHaveCount(0);
+  await expect(caption).not.toContainText('$');
+});
