@@ -23,3 +23,11 @@
 - Projects section should be organised in pages, so it does not become too long over time.
 - Projects are not work projects yet (may be in the future), but personal technical projects or write-ups, made alone or in a small group.
 - Might want LaTeX-style maths notes in the projects.
+
+## 2026-12-28, on concept D: chosen (approval 1)
+
+- Likes the design; go ahead with it.
+- Not sure about the colour yet, blue is good for now. The colour palette should be configurable.
+- Wants a dark mode.
+- Switching between the pages of the project list should stay on the same page instead of opening a new one. (This is about the list, not about the individual projects.)
+- Looked at the prototype on their phone over the local network.

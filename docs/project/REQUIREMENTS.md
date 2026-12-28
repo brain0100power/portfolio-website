@@ -11,7 +11,7 @@ It should lead to someone employing them. CV and contact are directly reachable 
 - Confirmed facts: name "Ediz Köller"; "Diplom-Informatiker" (German degree in computer science); lives in Germany.
 - Everything else (CV, projects, achievements, links, images, contact details) is a placeholder that the owner replaces later in one central place.
 - Projects are currently personal technical projects and write-ups, made alone or in a small group. Work projects may follow later. The design must not assume clients, employers or a team.
-- The Projects section is split into pages, so it stays the same length however many projects are added. Every page has its own address and works without JavaScript.
+- The Projects section is split into pages of four, so it stays the same length however many projects are added. Switching pages happens in place on the home page, without loading another page. The address changes with it (`/?projects=2`), so links and the back button work. Without JavaScript, all projects are listed.
 - Project pages can contain mathematical notation in LaTeX style: inline, as separate formulas, and numbered.
 - A photo may come later. The design works with and without one, and leaves no gap without it.
 - Mini tools or demos are not required.
@@ -23,6 +23,8 @@ It should lead to someone employing them. CV and contact are directly reachable 
 - References the owner likes: dorianko.ch, teismar.de. Learn from their clarity, do not copy their look.
 - "Exceptional" means very good typography, precise details and one central idea, not many effects.
 - Animations and page transitions are short and subtle.
+- The colour palette is set in one file. Changing it changes the whole site, including favicon and placeholder pictures.
+- Light and dark mode. The site follows the system setting; a button in the header changes it and the choice is remembered on the device.
 
 ## Operation
 
