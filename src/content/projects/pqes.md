@@ -54,7 +54,13 @@ $$
 
 Each condition then makes one step of decryption work:
 
-- **No wrap-around, by (c3).** From (c1) and (c2), $r_2 + m s < s + (M-1)s = M s < e / p'$, and with $r_1 \le p' - 1$ this gives $r_1 (e + r_2 + m s) < (p' - 1)(e + e / p') < p' e < p$. The reduction modulo $p$ therefore does nothing, and $d = r_1 e + r_1 (r_2 + m s)$ holds over the integers.
+- **No wrap-around, by (c3).** By (c1), $r_2 < s$, so $r_2 + m s < M s$, and by (c2), $M s < e / p'$. With $r_1 \le p' - 1$ this gives
+
+  $$
+  r_1 (e + r_2 + m s) < (p' - 1)(e + e / p') < p' e < p .
+  $$
+
+  The reduction modulo $p$ therefore does nothing, and $d = r_1 e + r_1 (r_2 + m s)$ holds over the integers.
 - **Division by $e$, by (c2).** The second term is smaller than $e$: $r_1 (r_2 + m s) < p' M s < e$. So the integer division of $d$ by $e$ gives the quotient $r_1$ and the remainder $r_1 (r_2 + m s)$.
 - **Division by $s$, by (c1).** Dividing the remainder by $r_1$, which goes evenly, leaves $r_2 + m s$. Since $r_2 < p' < s$, the integer division by $s$ gives the quotient $m$ and the remainder $r_2$.
 
