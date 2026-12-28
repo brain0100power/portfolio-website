@@ -10,3 +10,4 @@
 - **2026-12-28, stack confirmed:** Astro, TypeScript, custom CSS with design tokens, Markdown content. Formulas are written in LaTeX and become MathML at build time (Temml), so the browser needs no script for them. KaTeX is the fallback if Firefox or WebKit show them badly.
 - **2026-12-28, pages of projects:** all pages are in the HTML of the home page and a small script shows one at a time. Reason: the owner wants to stay on the page; separate list pages are not needed for that.
 - **2026-12-28, palette:** explicit colours for light and dark in `src/config/palette.ts` instead of colours calculated from one hue. Reason: predictable in every browser, and a check can prove that every combination is readable.
+- **2026-12-28, legal pages:** switched off by the owner. The files start with `_`, which Astro ignores; removing it brings page and footer link back.

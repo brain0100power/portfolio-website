@@ -33,3 +33,7 @@
 - Looked at the prototype on their phone over the local network.
 
 ## 2026-12-28, on the foundation: approved (approval 2)
+
+## 2026-12-28, on the legal pages
+
+- Legal notice and privacy must not be reachable on the website for now; the files may stay. The information in them is too sensitive. May add them later if required.

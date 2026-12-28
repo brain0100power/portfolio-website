@@ -471,6 +471,9 @@ html:not(.js) :is(.pager, .page-name) {
   margin-top: var(--space-3);
 }
 
+main:not(:has(~ footer)) {
+  padding-bottom: var(--space-8);
+}
 footer {
   display: flex;
   gap: var(--space-6);

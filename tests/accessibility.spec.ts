@@ -8,8 +8,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
     [writeUp, 1440],
     [writeUp, 390],
     ['/projects/project-4/', 390],
-    ['/legal-notice/', 390],
-    ['/privacy/', 1440],
   ] as const) {
     test(`axe finds nothing: ${path} at ${width}px, ${colorScheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });

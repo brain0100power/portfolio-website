@@ -13,7 +13,7 @@ run `npm run dev` in the project folder and open http://localhost:4321/. The pag
 | Projects | one file each in `src/content/projects/` |
 | Achievements and experience | `src/content/history.ts` |
 | Colours | `src/config/palette.ts` |
-| Legal notice and privacy | `src/pages/legal-notice.astro`, `src/pages/privacy.astro` |
+| Legal notice and privacy (switched off) | `src/pages/_legal-notice.astro`, `src/pages/_privacy.astro` |
 
 ## First steps
 
@@ -94,8 +94,13 @@ The whole site follows, including the favicon and the placeholder pictures. Then
 
 ## Legal notice and privacy
 
+Both pages are switched off: nobody can open them on the website, and nothing links to them. To switch one on,
+remove the `_` at the start of its file name; the link in the footer appears by itself. Then remove the test
+"the legal pages are switched off". Anything you fill in is public on GitHub as soon as you push it, even while the
+page is switched off.
+
 Both pages are drafts. They contain what is known about the site; the brackets are for you. This is not legal advice.
-Things to clarify before the launch:
+Things to clarify if you use them:
 
 - **Do you need a legal notice?** § 5 DDG asks for one from "geschäftsmäßige, in der Regel gegen Entgelt angebotene" digital services. Whether a personal site meant to lead to employment counts is a question of interpretation.
 - **Postal address**: if you need the notice, it includes one, and it is then public.

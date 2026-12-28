@@ -30,7 +30,7 @@ It should lead to someone employing them. CV and contact are directly reachable 
 
 - Static site, free hosting, own domain later (entered in a single place), no tracking.
 - The owner does the launch. We deliver a finished, locally tested site and a short guide.
-- Placeholder pages for privacy policy and Impressum (legal notice); the owner clarifies the legal side.
+- Privacy policy and Impressum (legal notice) exist as drafts but are switched off: not reachable and not linked. The owner decides whether and when to use them. Never ask for or add their postal address or phone number.
 
 ## Quality gates
 

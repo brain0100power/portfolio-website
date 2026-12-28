@@ -37,7 +37,7 @@ test('every internal link, file and anchor exists', async ({ page }) => {
     }
   }
 
-  expect(seen.size).toBe(13);
+  expect(seen.size).toBe(11);
   for (const { from, path, hash } of wanted) {
     expect(anchors.get(path)?.has(hash), `${from}: ${path}#${hash}`).toBe(true);
   }

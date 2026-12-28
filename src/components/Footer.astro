@@ -1,4 +1,18 @@
-<footer>
-  <a href="/legal-notice/">Legal notice</a>
-  <a href="/privacy/">Privacy</a>
-</footer>
+---
+/** Links to the legal pages that are switched on. A page whose file name starts with _ is not part of the site. */
+const files = Object.keys(import.meta.glob('../pages/{legal-notice,privacy}.astro'));
+const pages = [
+  { name: 'legal-notice', label: 'Legal notice' },
+  { name: 'privacy', label: 'Privacy' },
+].filter(({ name }) => files.includes(`../pages/${name}.astro`));
+---
+
+{
+  pages.length > 0 && (
+    <footer>
+      {pages.map(({ name, label }) => (
+        <a href={`/${name}/`}>{label}</a>
+      ))}
+    </footer>
+  )
+}

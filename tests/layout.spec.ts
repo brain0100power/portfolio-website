@@ -2,7 +2,7 @@ import { expect, test, writeUp } from './fixtures.ts';
 
 const widths = [360, 390, 768, 1024, 1440, 1920, 2560, 3840];
 
-for (const path of ['/', '/?projects=2', '/?projects=3', writeUp, '/projects/project-4/', '/privacy/']) {
+for (const path of ['/', '/?projects=2', '/?projects=3', writeUp, '/projects/project-4/']) {
   test(`no horizontal overflow and formulas fit their fields: ${path}`, async ({ page }) => {
     await page.goto(path);
     for (const width of widths) {
