@@ -1,18 +1,17 @@
 # Status
 
-**Stage:** 2, foundation: finished, waiting for approval 2 by the owner. Branch `stage-2/foundation`.
+**Stage:** 3, build-out (in progress). Branch `stage-3/build-out`.
 
 ## Done
 
 - Stage 0: clone, project files, agent definitions
 - Stage 1: concepts A to D, D chosen; on `main` as `v0.1.0`
-- Stage 2: design system, Astro site with home page, project pages and one full write-up, palette file, dark mode, in-place project pages, tests; report in `docs/project/qa/stage-2-foundation.md`
+- Stage 2: design system, Astro site with home page, project pages and one full write-up, palette file, dark mode, in-place project pages, tests; report in `docs/project/qa/stage-2-foundation.md`; approved, on `main` as `v0.2.0`
 
 ## Next
 
-1. Approval 2, then merge to `main` and tag `v0.2.0`
-2. Stage 3: preview image for shared links, structure for the legal pages, guide for adding content, photo, code blocks in write-ups; first real project if the owner has one ready
-3. Stage 4: full check, second independent review, launch guide, approval 3
+1. Stage 3: preview image for shared links, structure for the legal pages, guide for adding content, photo, code blocks in write-ups; first real project if the owner has one ready
+2. Stage 4: full check, second independent review, launch guide, approval 3
 
 ## Open
 

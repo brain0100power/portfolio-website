@@ -31,3 +31,5 @@
 - Wants a dark mode.
 - Switching between the pages of the project list should stay on the same page instead of opening a new one. (This is about the list, not about the individual projects.)
 - Looked at the prototype on their phone over the local network.
+
+## 2026-12-28, on the foundation: approved (approval 2)
