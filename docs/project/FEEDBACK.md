@@ -43,3 +43,6 @@
 - Project pages took too much space for their content; the same content should take slightly less space. The home page stays as it is.
 - Links to other sites (source code, paper, LinkedIn) and the CV PDF open in a new tab.
 - The PQES write-up was not technical enough. Audience: computer scientists. Technical, intuitive, every non-obvious step justified, but no rigorous derivations and no success bounds: just the attack.
+- Follow-up: the project page text was still too large; the owner liked it at 60 % zoom in Firefox. Since the root size grows with the window width, that equals roughly 0.85 to 0.9 of the size: project pages now scale by 0.875 from 50em up.
+- The lattice picture took only about a third of its field: a diagram without edges may now fill its field.
+- Confirmed: PQES project done alone, 2026.

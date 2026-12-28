@@ -56,6 +56,9 @@ figure:
   type: diagram                      # an SVG file in src/content/drawings/
   drawing: automaton
   alt: What the diagram shows
+  fill: true                         # optional: covers the whole field and is cropped to fit,
+                                     # for drawings without edges, like a grid; keep the
+                                     # important part in the middle
 ```
 
 Draw diagrams with `currentColor`, `var(--page)` and `var(--wash)`, so they follow palette and dark mode.

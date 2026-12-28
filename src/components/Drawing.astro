@@ -7,6 +7,8 @@ interface Props {
   name: string;
   alt: string;
   class?: string;
+  /** Cover the whole field and crop what does not fit, instead of fitting inside it */
+  fill?: boolean;
 }
 
 const drawings = import.meta.glob<SvgComponent & ImageMetadata>('../content/drawings/*.svg', {
@@ -14,9 +16,15 @@ const drawings = import.meta.glob<SvgComponent & ImageMetadata>('../content/draw
   import: 'default',
 });
 
-const { name, alt, class: className } = Astro.props;
+const { name, alt, class: className, fill = false } = Astro.props;
 const Drawing = drawings[`../content/drawings/${name}.svg`];
 if (!Drawing) throw new Error(`There is no drawing '${name}' in src/content/drawings/`);
 ---
 
-<Drawing class={className} role="img" aria-label={alt} style={`--ratio:${Drawing.width / Drawing.height}`} />
+<Drawing
+  class:list={[className, { fill }]}
+  role="img"
+  aria-label={alt}
+  preserveAspectRatio={fill ? 'xMidYMid slice' : undefined}
+  style={`--ratio:${Drawing.width / Drawing.height}`}
+/>

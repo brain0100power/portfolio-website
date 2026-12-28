@@ -1,39 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400">
 <g class="lines faint">
-  <path d="M445.6 400L640 278.8"/>
-  <path d="M218.6 400L640 137.3"/>
-  <path d="M0 394.7L633.3 0"/>
-  <path d="M0 253.2L406.3 0"/>
-  <path d="M0 111.7L179.2 0"/>
-  <path d="M15.8 400L0 371"/>
-  <path d="M152.2 400L0 121"/>
-  <path d="M288.5 400L70.4 0"/>
-  <path d="M424.9 400L206.7 0"/>
-  <path d="M561.3 400L343.1 0"/>
-  <path d="M640 294.4L479.4 0"/>
-  <path d="M640 44.4L615.8 0"/>
+  <path d="M859.4 400L1000 312.4"/>
+  <path d="M632.4 400L1000 170.9"/>
+  <path d="M405.4 400L1000 29.4"/>
+  <path d="M178.3 400L820.1 0"/>
+  <path d="M-0 369.6L593 0"/>
+  <path d="M0 228.1L366 0"/>
+  <path d="M0 86.6L139 0"/>
+  <path d="M81.3 400L0 250.9"/>
+  <path d="M217.7 400L0 0.9"/>
+  <path d="M354 400L135.8 0"/>
+  <path d="M490.4 400L272.2 0"/>
+  <path d="M626.7 400L408.6 0"/>
+  <path d="M763.1 400L544.9 0"/>
+  <path d="M899.4 400L681.3 0"/>
+  <path d="M1000 334.4L817.6 0"/>
+  <path d="M1000 84.4L954 -0"/>
 </g>
 <g fill="currentColor">
-  <circle cx="9.7" cy="388.7" r="5"/>
-  <circle cx="111.4" cy="325.3" r="5"/>
-  <circle cx="53.8" cy="219.7" r="5"/>
-  <circle cx="270.8" cy="367.5" r="5"/>
-  <circle cx="213.2" cy="261.9" r="5"/>
-  <circle cx="155.6" cy="156.2" r="5"/>
-  <circle cx="98" cy="50.6" r="5"/>
-  <circle cx="372.6" cy="304" r="5"/>
-  <circle cx="315" cy="198.4" r="5"/>
-  <circle cx="257.4" cy="92.8" r="5"/>
-  <circle cx="531.9" cy="346.2" r="5"/>
-  <circle cx="474.3" cy="240.6" r="5"/>
-  <circle cx="416.7" cy="135" r="5"/>
-  <circle cx="359.1" cy="29.4" r="5"/>
-  <circle cx="576.1" cy="177.2" r="5"/>
-  <circle cx="518.5" cy="71.6" r="5"/>
-  <circle cx="620.2" cy="8.1" r="5"/>
+  <circle cx="48.3" cy="339.5" r="5"/>
+  <circle cx="207.7" cy="381.7" r="5"/>
+  <circle cx="150.1" cy="276.1" r="5"/>
+  <circle cx="92.5" cy="170.5" r="5"/>
+  <circle cx="34.9" cy="64.9" r="5"/>
+  <circle cx="309.4" cy="318.3" r="5"/>
+  <circle cx="251.8" cy="212.7" r="5"/>
+  <circle cx="194.2" cy="107.1" r="5"/>
+  <circle cx="136.6" cy="1.5" r="5"/>
+  <circle cx="468.8" cy="360.5" r="5"/>
+  <circle cx="411.2" cy="254.9" r="5"/>
+  <circle cx="353.6" cy="149.2" r="5"/>
+  <circle cx="296" cy="43.6" r="5"/>
+  <circle cx="628.2" cy="402.6" r="5"/>
+  <circle cx="570.6" cy="297" r="5"/>
+  <circle cx="513" cy="191.4" r="5"/>
+  <circle cx="455.4" cy="85.8" r="5"/>
+  <circle cx="729.9" cy="339.2" r="5"/>
+  <circle cx="672.3" cy="233.6" r="5"/>
+  <circle cx="614.7" cy="128" r="5"/>
+  <circle cx="557.1" cy="22.4" r="5"/>
+  <circle cx="889.3" cy="381.4" r="5"/>
+  <circle cx="831.7" cy="275.8" r="5"/>
+  <circle cx="774.1" cy="170.2" r="5"/>
+  <circle cx="716.5" cy="64.6" r="5"/>
+  <circle cx="991" cy="318" r="5"/>
+  <circle cx="933.4" cy="212.4" r="5"/>
+  <circle cx="875.8" cy="106.8" r="5"/>
+  <circle cx="818.2" cy="1.1" r="5"/>
+  <circle cx="977.6" cy="43.3" r="5"/>
 </g>
 <g class="lines">
-  <circle cx="315" cy="198.4" r="14"/>
-  <path class="heavy" d="M281 206l18 18M299 206l-18 18"/>
+  <circle cx="513" cy="191.4" r="14"/>
+  <path class="heavy" d="M479 199l18 18M497 199l-18 18"/>
 </g>
 </svg>

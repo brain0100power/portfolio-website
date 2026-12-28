@@ -50,7 +50,7 @@ const styles = [
       </span>
     )
   }
-  {figure.type === 'diagram' && <Drawing name={figure.drawing} alt={figure.alt} class="drawing" />}
+  {figure.type === 'diagram' && <Drawing name={figure.drawing} alt={figure.alt} class="drawing" fill={figure.fill} />}
   {figure.type === 'picture' && figure.drawing && <Drawing name={figure.drawing} alt={figure.alt} />}
   {
     figure.type === 'picture' && figure.image && (

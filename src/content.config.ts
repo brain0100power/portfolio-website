@@ -52,6 +52,8 @@ const projects = defineCollection({
           type: z.literal('diagram'),
           drawing: z.string(),
           alt: z.string().min(1),
+          /** Cover the whole field, cropping the drawing: for drawings without edges, like a grid */
+          fill: z.boolean().default(false),
           ...shared,
         }),
         z.strictObject({

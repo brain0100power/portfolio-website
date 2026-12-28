@@ -231,6 +231,13 @@ a:hover {
   width: calc(100% - 2 * var(--space-6));
   max-height: calc(var(--field) - 2 * var(--field-air));
 }
+.drawing.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
 .drawing .lines {
   fill: none;
   stroke: currentColor;
@@ -502,6 +509,10 @@ footer {
 }
 
 /* ---------- write-up ---------- */
+/* everything in a project page that has no size of its own follows its smaller scale, see tokens.css */
+.dense {
+  font-size: var(--size-body);
+}
 .title {
   margin-top: var(--space-7);
   row-gap: var(--space-5);

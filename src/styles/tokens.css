@@ -115,3 +115,27 @@
     --drawing-sub: 19px;
   }
 }
+
+/* A project page is set about an eighth smaller than the home page, so it shows more at once.
+   Header and contact keep their size, so they stay the same on every page. */
+@media (min-width: 50em) {
+  .dense {
+    --size-title-project: clamp(1.75rem, 1.05rem + 1.9vw, 2.3rem);
+    --size-lead-project: 1.125rem;
+    --size-h2: 1.5rem;
+    --size-h3: 1.3125rem;
+    --size-small-h: 1.125rem;
+    --size-prose: 0.9375rem;
+    --size-body: 0.875rem;
+    --space-4: 0.875rem;
+    --space-5: 1.125rem;
+    --space-6: 1.3125rem;
+    --space-7: 1.75rem;
+    --space-8: 2.625rem;
+    --space-9: 3rem;
+    --field-air: var(--space-7);
+    --field-key: 19.25rem;
+    --measure-prose: 38rem;
+    --contents-min: 8rem;
+  }
+}

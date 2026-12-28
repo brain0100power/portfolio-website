@@ -15,6 +15,7 @@ links:
 figure:
   type: diagram
   drawing: lattice
+  fill: true
   alt: "A two-dimensional lattice drawn as a grid of dots. A cross marks the target point given by the ciphertext. One dot, circled, lies right next to the cross; all other dots are much farther away."
   wide: true
 ---
