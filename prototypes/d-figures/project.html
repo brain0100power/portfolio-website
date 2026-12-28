@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[A write-up with a noticeably longer title], Ediz Köller</title>
+<meta name="description" content="[One sentence about this write-up.]">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lm-math-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="write-up">
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- Prototype only: this one page stands for all ten projects. The link says which figure was clicked,
+     so that figure moves here. In the real site every project has its own page and needs none of this. -->
+<i class="from" id="from-1"></i><i class="from" id="from-2"></i><i class="from" id="from-3"></i><i class="from" id="from-4"></i><i class="from" id="from-5"></i><i class="from" id="from-6"></i><i class="from" id="from-7"></i><i class="from" id="from-8"></i><i class="from" id="from-9"></i><i class="from" id="from-10"></i>
+
+<header class="top">
+  <p class="name"><a href="index.html">Ediz Köller</a></p>
+  <nav class="main-nav" aria-label="Main">
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#achievements">Achievements</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="#cv">CV (PDF)</a>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+<article>
+  <header class="title">
+    <h1>[A write-up with a noticeably longer title]</h1>
+    <p class="lead">[Two or three sentences: the question, why it interested you, and what came out of it.]</p>
+    <div class="who">
+      <p>Alone, [Year].<br><span class="quiet">[Main technologies or topics]</span></p>
+      <p class="links"><a href="#source">[Source code]</a> <a href="#pdf">[PDF version]</a></p>
+    </div>
+  </header>
+
+  <figure class="field formula key" style="--em: 12">
+    <math display="block"><mrow><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mi>x</mi><mi>ξ</mi></mrow></msup><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>x</mi></mrow></math>
+    <figcaption>[Sample formulas]</figcaption>
+  </figure>
+
+  <div class="body">
+    <nav class="contents" aria-label="On this page">
+      <a href="#question">The question</a>
+      <a href="#idea">The idea</a>
+      <a href="#result">What came out</a>
+    </nav>
+
+    <div class="prose">
+      <h2 id="question">The question</h2>
+      <p>[A paragraph on the starting point. Formulas can stand inside a sentence: for <math><mi>f</mi><mo separator="true">,</mo><mi>g</mi><mo>∈</mo><msup><mi>L</mi><mn>1</mn></msup><mo stretchy="false">(</mo><mi>ℝ</mi><mo stretchy="false">)</mo></math> the transform <math><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo></math> exists for every <math><mi>ξ</mi><mo>∈</mo><mi>ℝ</mi></math>, and the factor <math><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mi>x</mi><mi>ξ</mi></mrow></msup></math> does not push the lines apart.]</p>
+
+      <h2 id="idea">The idea</h2>
+      <p>[A paragraph on the approach. A formula that needs room gets its own line, like the convolution of <math><mi>f</mi></math> and <math><mi>g</mi></math>:]</p>
+      <div class="equation"><div class="scroll"><math display="block"><mrow><mo stretchy="false">(</mo><mi>f</mi><mo>∗</mo><mi>g</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>y</mi></mrow></math></div></div>
+      <p>[A formula the text comes back to gets a number:]</p>
+      <div class="equation numbered" id="eq-1"><div class="scroll"><math display="block"><mrow><mover accent="true"><mrow><mi>f</mi><mo>∗</mo><mi>g</mi></mrow><mo stretchy="true">̂</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mover accent="true"><mi>g</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo></mrow></math></div><span class="number">(1)</span></div>
+      <p>[A derivation keeps its equals signs in one line. Here <math><mi>x</mi><mo>−</mo><mi>y</mi></math> is replaced in the inner integral:]</p>
+      <div class="equation"><div class="scroll" tabindex="0" role="group" aria-label="Derivation of formula (1), scrolls sideways on small screens">
+        <math display="block">
+        <mtable class="aligned">
+          <mtr>
+            <mtd><mstyle displaystyle="true"><mrow><mover accent="true"><mrow><mi>f</mi><mo>∗</mo><mi>g</mi></mrow><mo stretchy="true">̂</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd>
+            <mtd><mstyle displaystyle="true"><mrow><mo form="infix">=</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mrow><mo>(</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>y</mi><mo>)</mo></mrow><mspace width="0.17em"/><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mi>x</mi><mi>ξ</mi></mrow></msup><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mstyle></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mstyle displaystyle="true"></mstyle></mtd>
+            <mtd><mstyle displaystyle="true"><mrow><mo form="infix">=</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mi>y</mi><mi>ξ</mi></mrow></msup><mrow><mo>(</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mi>ξ</mi></mrow></msup><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>x</mi><mo>)</mo></mrow><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>y</mi></mrow></mstyle></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mstyle displaystyle="true"></mstyle></mtd>
+            <mtd><mstyle displaystyle="true"><mrow><mo form="infix">=</mo><msubsup><mo rspace="0">∫</mo><mrow><mo form="prefix">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><msup><mi mathvariant="normal">e</mi><mrow><mo form="prefix">−</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">i</mi><mi>y</mi><mi>ξ</mi></mrow></msup><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>y</mi><mo>⋅</mo><mover accent="true"><mi>g</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mstyle displaystyle="true"></mstyle></mtd>
+            <mtd><mstyle displaystyle="true"><mrow><mo form="infix">=</mo><mover accent="true"><mi>f</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mover accent="true"><mi>g</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd>
+          </mtr>
+        </mtable>
+        </math>
+      </div></div>
+
+      <figure class="shot">
+        <div class="field picture"><img src="images/picture-16x10-b.svg" width="960" height="600" alt="[Description of the picture]"></div>
+        <figcaption>[Picture, 16:10. One sentence on what it shows.]</figcaption>
+      </figure>
+
+      <h2 id="result">What came out</h2>
+      <p>[The result, and what you would do next. The text can point back to formula <a href="#eq-1">(1)</a>, and the link leads there.]</p>
+    </div>
+  </div>
+</article>
+
+<section class="next" aria-labelledby="next-title">
+  <h2 id="next-title">Next project</h2>
+  <div class="project">
+    <div class="text">
+      <h3><a href="project.html?next#from-3">[Short title]</a></h3>
+      <p>[One sentence: what it is and why you made it.]</p>
+      <p class="facts">In a group of [number], [Year]. [Main technologies or topics]</p>
+    </div>
+    <figure class="field picture" style="--figure: figure-3">
+      <img src="images/picture-3x4.svg" width="600" height="800" alt="[Description of the picture]">
+      <figcaption>[Picture, 3:4]</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <p class="email" style="--chars: 15"><a href="#email">[Email address]</a></p>
+  <div class="text">
+    <p>[One sentence inviting people to write, with what you are open to.]</p>
+    <p class="links"><a href="#cv">CV (PDF)</a> <a href="#github">GitHub</a> <a href="#linkedin">LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#legal">Legal notice</a>
+  <a href="#privacy">Privacy</a>
+</footer>
+
+</body>
+</html>

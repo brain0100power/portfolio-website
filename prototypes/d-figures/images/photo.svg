@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+<rect width="600" height="750" fill="#e4eafc"/>
+<path d="M0 0L600 750M600 0L0 750" stroke="#8ea1e6" stroke-width="3"/>
+<rect x="110" y="320" width="380" height="110" fill="#e4eafc"/>
+<text x="300" y="395" text-anchor="middle" font-family="Georgia,serif" font-size="62" fill="#1b36b5">[Photo, 4:5]</text>
+</svg>
