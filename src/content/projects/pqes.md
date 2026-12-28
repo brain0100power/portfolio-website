@@ -54,10 +54,13 @@ $$
 
 Each condition then makes one step of decryption work:
 
-- **No wrap-around, by (c3).** By (c1), $r_2 < s$, so $r_2 + m s < M s$, and by (c2), $M s < e / p'$. With $r_1 \le p' - 1$ this gives
+- **No wrap-around, by (c3).** By (c1), $r_2 < s$, and (c2) says $p' M s < e$. With $r_1 \le p' - 1$ this gives
 
   $$
-  r_1 (e + r_2 + m s) < (p' - 1)(e + e / p') < p' e < p .
+  \begin{aligned}
+  r_2 + m s &< (m+1)s \le M s < \frac{e}{p'} , \\
+  r_1 (e + r_2 + m s) &< (p' - 1)\left(e + \frac{e}{p'}\right) < p' e < p .
+  \end{aligned}
   $$
 
   The reduction modulo $p$ therefore does nothing, and $d = r_1 e + r_1 (r_2 + m s)$ holds over the integers.
@@ -82,7 +85,7 @@ $$
 r' = r_1 \cdot \frac{a - m}{a - m'} \bmod p ,
 $$
 
-so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance, which happens for about one in $p / p' \approx 2^{738}$ values. In the example, $m' = 170$ gives 13, and $m' = 171$ gives 651,829.
+so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance. Since $p$ is about $2^{738}$ times larger than $p'$, roughly one value in $2^{738}$ passes. In the example, $m' = 170$ gives 13, and $m' = 171$ gives 651,829.
 
 This breaks indistinguishability in its weakest form. The attacker chooses two messages, receives the encryption of one of them, and can tell which one it was, with no oracle at all. IND-CCA2, which the paper claims in Theorem 1, only gives the attacker more power, so it cannot hold either.
 
@@ -108,7 +111,11 @@ $$
 
 The factor $M$ is a balancing trick. Without it, the error $(r_1, r_1 m)$ lies in a thin box of $2^{257}$ by $2^{457}$. Stretching the first axis by $M$ turns that box into a square of side $2^{457}$. The error gets no longer, but the lattice points move apart, so $w$ stands out more clearly.
 
-Why should $w$ be the closest lattice point to $t$, and not just one of many close ones? The lattice has determinant $M p \approx 2^{1194}$, the area each point takes up. For a random $A$ the lattice typically has no unusually short vectors, so neighbouring points are about $\sqrt{M p} \approx 2^{597}$ apart. The target lies within $2^{458}$ of $w$, about $2^{139}$ times closer than to any other point. Without the stretching, the spacing would be about $\sqrt{p} \approx 2^{497}$ and the margin only $2^{40}$. Finding the closest vector $w$ therefore gives $r_1 = (w - t)_1 / M$ and $m = (w - t)_2 / r_1$.
+Why should $w$ be the closest lattice point to $t$, and not just one of many close ones? The lattice has determinant $M p \approx 2^{1194}$, the area each point takes up. For a random $A$ the lattice typically has no unusually short vectors, so neighbouring points are about $\sqrt{M p} \approx 2^{597}$ apart. The target lies within $2^{458}$ of $w$, about $2^{139}$ times closer than to any other point. Without the stretching, the spacing would be about $\sqrt{p} \approx 2^{497}$ and the margin only $2^{40}$. Finding the closest vector $w$ therefore gives
+
+$$
+r_1 = \frac{(w - t)_1}{M}, \qquad m = \frac{(w - t)_2}{r_1} .
+$$
 
 The paper states that lattice attacks "do not apply to PQES", since the scheme has no high-dimensional structure. That is the point: the closest vector problem is hard in high dimensions, but this lattice has dimension two, where it can be solved exactly in polynomial time.
 
@@ -128,7 +135,13 @@ def lagrange_reduce(b1, b2):
         b1, b2 = b2, b1
 ```
 
-The result is a basis of two short vectors that are nearly orthogonal: their angle lies between 60° and 120°, because $|\langle b_1, b_2 \rangle| \le \lVert b_1 \rVert^2 / 2$ when the loop stops. In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
+The result is a basis of two short vectors that are nearly orthogonal: their angle lies between 60° and 120°, because when the loop stops,
+
+$$
+|\langle b_1, b_2 \rangle| \le \frac{\lVert b_1 \rVert^2}{2} \quad\text{and}\quad \lVert b_1 \rVert \le \lVert b_2 \rVert .
+$$
+
+In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
 
 In the example, five reduction steps turn $(256, 566{,}199)$ and $(0, 1{,}000{,}003)$ into $(13{,}568, 8{,}457)$ and $(-7{,}680, 14{,}081)$. Both have length about $16{,}000 = \sqrt{256 \cdot 1{,}000{,}003}$, the spacing estimated above. The target $(0, 358{,}356)$ has coefficients $10.75$ and $18.99$. Rounding them to 11 and 19 gives $w = (3{,}328, 360{,}566)$, the circled point in the picture, and
 
