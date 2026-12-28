@@ -100,7 +100,7 @@ Things to clarify before the launch:
 - **Do you need a legal notice?** § 5 DDG asks for one from "geschäftsmäßige, in der Regel gegen Entgelt angebotene" digital services. Whether a personal site meant to lead to employment counts is a question of interpretation.
 - **Postal address**: if you need the notice, it includes one, and it is then public.
 - **More details** may apply: a VAT ID or economic ID if you have one, and a responsible person if your write-ups count as journalistic content (§ 18 MStV).
-- **Privacy**: the host decides what to write about recorded data. Hosts usually offer a text and a data processing agreement.
+- **Privacy**: the host decides what to write about recorded data. Hosts usually offer a text and a data processing agreement. The rights to name are access, correction, deletion, restriction, objection, data portability and complaint to a supervisory authority.
 - **Dark mode choice**: it is stored on the visitor's device without asking for consent, on the understanding that § 25 (2) no. 2 TDDDG covers a function the visitor asked for.
 
 ## Saving your changes
