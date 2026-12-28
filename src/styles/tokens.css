@@ -65,7 +65,9 @@
   /* same edge as the narrow figure in a row of two */
   --narrow: calc(42% - var(--gap) / 4);
   /* the one height all key figures share */
-  --field: 21rem;
+  --field: clamp(15.5rem, 45vw, 21rem);
+  /* pictures and diagrams at the head of a project page, on wide windows */
+  --field-key: 32rem;
   --field-air: var(--space-7);
 
   --target: 2.75rem;
@@ -106,7 +108,6 @@
   :root {
     --size-lead: 1.3125rem;
     --section: 4.5rem;
-    --field: 15.5rem;
     --drawing-text: 27px;
     --drawing-sub: 19px;
   }

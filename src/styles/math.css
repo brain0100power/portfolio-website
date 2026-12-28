@@ -50,7 +50,7 @@ mtable.tml-jot > mtr > mtd {
    looks right once they correct it. Safari does it right already. */
 @supports not (-webkit-backdrop-filter: blur(1px)) {
   .integral {
-    margin-right: -0.25em;
+    margin-right: -0.35em;
   }
 }
 
@@ -58,6 +58,10 @@ mtable.tml-jot > mtr > mtd {
 @supports (-webkit-backdrop-filter: blur(1px)) {
   .wbk-acc {
     transform: translate(0, 0.431em);
+  }
+  /* the space above the moved accent must not push lines of text apart */
+  :is(.wbk-acc, .wbk-sml-acc, .wbk-med-acc, .wbk-lrg-acc) {
+    margin-top: -0.431em;
   }
   .wbk-sml {
     transform: translate(0.07em, 0);
@@ -157,7 +161,9 @@ mtable.tml-jot > mtr > mtd {
   overflow-x: auto;
   overflow-y: hidden;
   padding: var(--space-3) 0;
-  /* a soft edge appears only where the formula continues */
+}
+/* a soft edge where the formula continues; formulas.ts gives only those a tabindex */
+.scroll[tabindex] {
   background:
     linear-gradient(to right, var(--page) 40%, transparent) left / var(--soft-cover) 100% local,
     linear-gradient(to left, var(--page) 40%, transparent) right / var(--soft-cover) 100% local,
@@ -173,7 +179,7 @@ mtable.tml-jot > mtr > mtd {
   background: var(--wash);
   scroll-margin-top: 30vh;
 }
-.numbered .scroll {
+.numbered .scroll[tabindex] {
   background: none;
 }
 .numbered:target {

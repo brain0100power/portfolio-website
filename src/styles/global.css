@@ -394,6 +394,10 @@ html:not(.js) :is(.pager, .page-name) {
   display: flex;
   gap: var(--space-6);
 }
+/* keeps the place of the missing word, so "Next" and "Previous" never swap places */
+.pager p span {
+  visibility: hidden;
+}
 .pager p a {
   display: grid;
   place-items: center;
@@ -409,7 +413,7 @@ html:not(.js) :is(.pager, .page-name) {
   margin-top: var(--space-8);
 }
 .brief h2 {
-  font-size: var(--size-small-h);
+  font-size: var(--size-h3);
 }
 .brief ul {
   display: grid;
@@ -423,7 +427,7 @@ html:not(.js) :is(.pager, .page-name) {
   font-weight: var(--weight-heading);
 }
 .when {
-  white-space: nowrap;
+  display: block;
 }
 
 /* ---------- contact: the last field ---------- */
@@ -444,7 +448,7 @@ html:not(.js) :is(.pager, .page-name) {
   outline-color: var(--on-fill);
 }
 .contact h2 {
-  font-size: var(--size-small-h);
+  font-size: var(--size-h3);
 }
 /* --chars is the length of the address: a long one gets smaller before it breaks */
 .email {
@@ -602,6 +606,9 @@ footer {
 }
 
 @media (min-width: 50em) {
+  .key:not(.formula) {
+    --field: var(--field-key);
+  }
   .intro,
   .title {
     grid-template-columns: minmax(0, 1fr) var(--narrow);
@@ -638,7 +645,7 @@ footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--narrow);
     gap: var(--gap);
-    align-items: end;
+    align-items: start;
   }
   .projects > li:last-child:nth-child(odd) .field,
   .next .project .field {
@@ -665,6 +672,12 @@ footer {
   .body {
     grid-template-columns: minmax(var(--contents-min), 1fr) minmax(0, var(--measure-prose)) minmax(0, 1fr);
   }
+  .body.alone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .body.alone .prose {
+    grid-column: 1;
+  }
   .contents {
     grid-column: 1;
     grid-row: 1;
@@ -679,12 +692,12 @@ footer {
   }
 }
 
-@media (min-width: 80em) {
+@media (min-width: 85em) {
   /* starts at the edge of the narrow column, and grows past it rather than wrapping */
   .main-nav {
     min-width: var(--narrow);
     justify-content: space-between;
-    gap: 0 var(--space-3);
+    gap: 0 var(--space-5);
   }
   .theme {
     margin-inline-end: calc(-1 * var(--space-3));

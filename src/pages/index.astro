@@ -51,7 +51,6 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
         <span class="quiet">({site.degreeNote})</span>
       </p>
       <p class="links">
-        <a href={site.cv}>CV (PDF)</a>
         <a href={emailHref}>{site.email}</a>
         <a href={site.github}>GitHub</a>
         <a href={site.linkedin}>LinkedIn</a>
@@ -96,7 +95,7 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
       {
         achievements.map(({ text, year }) => (
           <li>
-            {text} <span class="quiet">{year}</span>
+            {text} <span class="quiet when">{year}</span>
           </li>
         ))
       }

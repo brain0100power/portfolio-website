@@ -25,17 +25,21 @@ const numbers = Array.from({ length: total }, (_, index) => index + 1);
   </ol>
   <p>
     {
-      page > 1 && (
+      page > 1 ? (
         <a href={address(page - 1)} data-to={page - 1} rel="prev">
           Previous
         </a>
+      ) : (
+        <span aria-hidden="true">Previous</span>
       )
     }
     {
-      page < total && (
+      page < total ? (
         <a href={address(page + 1)} data-to={page + 1} rel="next">
           Next
         </a>
+      ) : (
+        <span aria-hidden="true">Next</span>
       )
     }
   </p>

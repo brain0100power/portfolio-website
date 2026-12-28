@@ -27,3 +27,17 @@ for (const path of ['/', '/?projects=2', '/?projects=3', writeUp]) {
     }
   });
 }
+
+test('formulas inside a sentence do not push its lines apart', async ({ page }) => {
+  await page.goto(writeUp);
+  await page.evaluate(() => document.fonts.ready);
+  const extra = await page.locator('.prose p:has(math)').evaluateAll((paragraphs) =>
+    paragraphs.map((paragraph) => {
+      const line = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
+      const { height } = paragraph.getBoundingClientRect();
+      return height - Math.round(height / line) * line;
+    }),
+  );
+  expect(extra.length).toBeGreaterThan(0);
+  for (const pixels of extra) expect(Math.abs(pixels)).toBeLessThan(3);
+});

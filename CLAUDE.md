@@ -16,8 +16,9 @@ Read `docs/project/STATUS.md` first. It says where the project stands and what c
 
 - `docs/project/REQUIREMENTS.md`: requirements and quality gates
 - `docs/project/DECISIONS.md`: decisions with reasons
-- `docs/project/DESIGN-SYSTEM.md`: binding once a design direction is approved (does not exist before that)
+- `docs/project/DESIGN-SYSTEM.md`: binding design system
 - `docs/project/FEEDBACK.md`: the owner's feedback
 - `docs/project/qa/`: test and review reports
+- `src/`: the website; `README.md` says where to change content, colours and formulas
 - `prototypes/`: throwaway concept prototypes, not production code
 - `tools/screenshot.mjs`: screenshots in the installed Edge, no dependencies (`node tools/screenshot.mjs --help`)

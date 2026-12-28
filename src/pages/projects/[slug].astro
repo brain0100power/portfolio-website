@@ -50,7 +50,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
 
     <KeyFigure project={project} place="key" eager />
 
-    <div class="body">
+    <div class:list={['body', { alone: contents.length < 2 }]}>
       {
         contents.length > 1 && (
           <nav class="contents" aria-label="On this page">
