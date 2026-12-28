@@ -52,3 +52,12 @@ test('wide code and tables scroll in their own area and can be reached with the 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(code).not.toHaveAttribute('tabindex');
 });
+
+test('the photo has its place in the introduction, as a placeholder until there is one', async ({ page }) => {
+  await page.goto('/');
+  const photo = page.locator('.intro .photo');
+  await expect(photo).toHaveCount(1);
+  await expect(photo).toHaveAttribute('role', 'img');
+  const box = await photo.boundingBox();
+  expect(box && Math.abs(box.width / box.height - 0.8)).toBeLessThan(0.01);
+});

@@ -20,7 +20,7 @@ run `npm run dev` in the project folder and open http://localhost:4321/. The pag
 1. **Introduction** (`intro` in `src/config/site.ts`): two sentences on what you do and what work you are looking for. The most important text on the site.
 2. **Links**: replace `'#'` for GitHub and LinkedIn with the full addresses, and enter your email address.
 3. **CV**: put the PDF into `public/` and set `cv: '/cv.pdf'`. Check what is in it: a home address or date of birth becomes public, and stays in the Git history even if you remove it later.
-4. **Photo**, if you want one: put it into `src/assets/` (create the folder) and set `photo: 'photo.jpg'`. A portrait format of 4:5, at least 600 pixels wide, fits best.
+4. **Photo**: put it into `src/assets/` (create the folder) and set `photo: 'photo.jpg'`. A portrait format of 4:5, at least 600 pixels wide, fits best. Until then a placeholder stands in its place; `photo: false` removes the photo altogether.
 5. **Achievements and experience** (`src/content/history.ts`): delete entries you don't need. If a whole list is empty, its section and its link in the header disappear.
 
 ## Adding a project

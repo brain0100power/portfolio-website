@@ -46,3 +46,8 @@
 - Follow-up: the project page text was still too large; the owner liked it at 60 % zoom in Firefox. Since the root size grows with the window width, that equals roughly 0.85 to 0.9 of the size: project pages now scale by 0.875 from 50em up.
 - The lattice picture took only about a third of its field: a diagram without edges may now fill its field.
 - Confirmed: PQES project done alone, 2026.
+
+## 2026-12-28, on the photo
+
+- The owner wants the photo of concept D (`?photo`); choosing D included it. Until there is a photo, a placeholder stands in its place.
+- The design of the write-ups is accepted; the owner still reviews the PQES text.

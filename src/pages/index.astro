@@ -33,8 +33,15 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
     {total > 1 && <script is:inline set:html={pageBootScript(total)}></script>}
   </Fragment>
 
-  <div class:list={['intro', { 'with-photo': photo }]}>
+  <div class:list={['intro', { 'with-photo': site.photo !== false }]}>
     <p class="lead">{site.intro}</p>
+    {
+      site.photo === '' && (
+        <div class="photo placeholder" role="img" aria-label={`[Photo of ${site.name}]`}>
+          <span aria-hidden="true">[Photo, 4:5]</span>
+        </div>
+      )
+    }
     {
       photo && (
         <Image

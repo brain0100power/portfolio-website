@@ -25,8 +25,11 @@ export const site = {
   /** Put the file into public/ and write its path here, for example '/cv.pdf' */
   cv: '#',
 
-  /** File name of a picture in src/assets/, for example 'photo.jpg' (4:5 fits best). Empty: no photo. */
-  photo: '',
+  /**
+   * File name of a picture in src/assets/, for example 'photo.jpg' (4:5 fits best).
+   * Empty: a placeholder stands in its place. false: no photo at all.
+   */
+  photo: '' as string | false,
 
   projectsPerPage: 4,
 };

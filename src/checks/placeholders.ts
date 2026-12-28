@@ -25,6 +25,7 @@ for (const file of files) {
         ...(text.match(/(?<![\w\]])\[[A-Za-z][^[\]'"]*\](?!\()/g) ?? []),
         ...(/(url:\s*["']#["']|(github|linkedin|cv):\s*'#')/.test(text) ? [`link still set to '#'`] : []),
         ...(/url:\s*'https:\/\/example\.com'/.test(text) ? ['site address still example.com'] : []),
+        ...(/^\s*photo:\s*''/.test(text) ? ['no photo yet'] : []),
       ];
       for (const item of found) console.log(`${file}:${index + 1}  ${item}`);
       count += found.length;

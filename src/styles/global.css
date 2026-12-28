@@ -201,6 +201,17 @@ a:hover {
   width: var(--photo);
   height: auto;
 }
+/* stands in for the photo until there is one */
+.photo.placeholder {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-2) var(--space-3);
+  background: var(--wash);
+  color: var(--accent);
+  font-size: var(--size-label);
+  line-height: var(--leading-label);
+}
 
 /* ---------- fields ---------- */
 .field {
