@@ -34,7 +34,7 @@ $$
 u = r_1\,(a - m) \bmod p, \qquad v = r_1\,(b + r_2) \bmod p .
 $$
 
-At the sizes in the paper, $p$ is a prime of 995 bits, messages have 200 bits, and $r_1$, $r_2$ are reduced modulo a second prime $p'$ of 257 bits. The paper derives them from the signature. For the attacks, all that counts is that $r_1 < p'$.
+At the sizes in the paper, $p$ is a prime of 995 bits, messages have 200 bits, and $r_1$, $r_2$ are reduced modulo a second prime $p'$ of 257 bits. The paper derives them from the signature, but for the attacks, we only need that $r_1 < p'$.
 
 That bound is not an accident: decryption depends on it. Section 4.2.3 of the paper lists the conditions that make decryption work. With $M = 2^{200}$ as the bound on messages, they are:
 
@@ -49,7 +49,7 @@ $$
 Since $b - a s \equiv e$, the receiver first computes
 
 $$
-d = v - u s \bmod p = r_1\,(e + r_2 + m s) \bmod p .
+d = v - u s \bmod p = r_1\,(e + r_2 + m s) \bmod p = r_1e + r_1\,(r_2 + m s) \bmod p .
 $$
 
 Each condition then makes one step of decryption work:
@@ -64,12 +64,12 @@ Each condition then makes one step of decryption work:
   $$
 
   The reduction modulo $p$ therefore does nothing, and $d = r_1 e + r_1 (r_2 + m s)$ holds over the integers.
-- **Division by $e$, by (c2).** The second term is smaller than $e$: $r_1 (r_2 + m s) < p' M s < e$. So the integer division of $d$ by $e$ gives the quotient $r_1$ and the remainder $r_1 (r_2 + m s)$.
-- **Division by $s$, by (c1).** Dividing the remainder by $r_1$, which goes evenly, leaves $r_2 + m s$. Since $r_2 < p' < s$, the integer division by $s$ gives the quotient $m$ and the remainder $r_2$.
+- **Division by $e$, by (c2).** The second term of $d$ is smaller than $e$: $r_1 (r_2 + m s) < p' M s < e$. So the integer division of $d$ by $e$ gives the quotient $r_1$ and the remainder $r_1 (r_2 + m s)$.
+- **Division by $s$, by (c1).** Dividing the remainder by $r_1$ gives $r_2 + m s$. Since $r_2 < p' < s$, the integer division by $s$ gives the quotient $m$ and the remainder $r_2$.
 
-Together the conditions force $p > p' e > p'^2 M s$, so $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks build on this, and both use only $a$ and $u$.
+Together the conditions force $p > p' e > p'^2 M s$, so $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks exploit this, and only use $a$ and $u$.
 
-The example below and in the picture uses toy sizes: $p = 1{,}000{,}003$, $a = 566{,}199$, messages $m < 256$ and $1 \le r_1 \le 20$. Encrypting $m = 170$ with $r_1 = 13$ gives $u = 358{,}356$.
+The example below and in the picture uses toy sizes that meet all of these conditions, and also (c4), $p < a$, from the same section: $p = 100\,003$, $p' = 17$, messages of 4 bits ($M = 16$), the private key $s = 19$, $e = 5\,501$, and the public $a = 159\,434$. Encrypting $m = 11$ with $r_1 = 13$ and $r_2 = 5$ gives $u = 72\,439$. Decryption finds $d = 74\,295 = 13 \cdot 5\,501 + 2\,782$, then $2\,782 = 13 \cdot 214$ and $214 = 11 \cdot 19 + 5$. The quotients are $r_1 = 13$ and $m = 11$, and the last remainder is $r_2 = 5$.
 
 ## Testing a guess
 
@@ -85,7 +85,7 @@ $$
 r' = r_1 \cdot \frac{a - m}{a - m'} \bmod p ,
 $$
 
-so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance. Since $p$ is about $2^{738}$ times larger than $p'$, roughly one value in $2^{738}$ passes. In the example, $m' = 170$ gives 13, and $m' = 171$ gives 651,829.
+so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance. Since $p$ is about $2^{738}$ times larger than $p'$, roughly one value in $2^{738}$ passes. In the example, $m' = 11$ gives 13, and $m' = 12$ gives $12\,745$.
 
 This breaks indistinguishability in its weakest form. The attacker chooses two messages, receives the encryption of one of them, and can tell which one it was, with no oracle at all. IND-CCA2, which the paper claims in Theorem 1, only gives the attacker more power, so it cannot hold either.
 
@@ -143,13 +143,13 @@ $$
 
 In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
 
-In the example, five reduction steps turn $(256, 566{,}199)$ and $(0, 1{,}000{,}003)$ into $(13{,}568, 8{,}457)$ and $(-7{,}680, 14{,}081)$. Both have length about $16{,}000 = \sqrt{256 \cdot 1{,}000{,}003}$, the spacing estimated above. The target $(0, 358{,}356)$ has coefficients $10.75$ and $18.99$. Rounding them to 11 and 19 gives $w = (3{,}328, 360{,}566)$, the circled point in the picture, and
+In the example, $A = a \bmod p = 59\,431$, and five reduction steps turn $(16, 59\,431)$ and $(0, 100\,003)$ into $(1\,104, 616)$ and $(-592, 1\,119)$. Both have length about $1\,265 \approx \sqrt{16 \cdot 100\,003}$, the spacing estimated above. The target $(0, 72\,439)$ has coefficients $26.80$ and $49.98$. Rounding them to 27 and 50 gives $w = (208, 72\,582)$, the circled point in the picture, and
 
 $$
-w - t = (3{,}328,\ 2{,}210) = (256 \cdot 13,\ 13 \cdot 170),
+w - t = (208,\ 143) = (16 \cdot 13,\ 13 \cdot 11),
 $$
 
-which gives $r_1 = 13$ and $m = 170$.
+which gives $r_1 = 13$ and $m = 11$.
 
 ## Result
 
