@@ -36,13 +36,29 @@ $$
 
 At the sizes in the paper, $p$ is a prime of 995 bits, messages have 200 bits, and $r_1$, $r_2$ are reduced modulo a second prime $p'$ of 257 bits. The paper derives them from the signature. For the attacks, all that counts is that $r_1 < p'$.
 
-That bound is not an accident: decryption depends on it. Since $b - a s \equiv e$, the receiver computes
+That bound is not an accident: decryption depends on it. Section 4.2.3 of the paper lists the conditions that make decryption work. With $M = 2^{200}$ as the bound on messages, they are:
+
+$$
+\begin{aligned}
+&\text{(c1)} && p' < s \\
+&\text{(c2)} && p' M s < e \\
+&\text{(c3)} && p' e < p
+\end{aligned}
+$$
+
+Since $b - a s \equiv e$, the receiver first computes
 
 $$
 d = v - u s \bmod p = r_1\,(e + r_2 + m s) \bmod p .
 $$
 
-It then reads $r_1$ off as the integer quotient $\lfloor d / e \rfloor$. The remainder is $r_1 (r_2 + m s)$; after dividing out $r_1$, an integer division by $s$ gives $m$. Integer division only gives these values if the reduction modulo $p$ never wrapped around, that is, if $r_1 (e + r_2 + m s) < p$ holds over the integers. So $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks build on this, and both use only $a$ and $u$.
+Each condition then makes one step of decryption work:
+
+- **No wrap-around, by (c3).** From (c1) and (c2), $r_2 + m s < s + (M-1)s = M s < e / p'$, and with $r_1 \le p' - 1$ this gives $r_1 (e + r_2 + m s) < (p' - 1)(e + e / p') < p' e < p$. The reduction modulo $p$ therefore does nothing, and $d = r_1 e + r_1 (r_2 + m s)$ holds over the integers.
+- **Division by $e$, by (c2).** The second term is smaller than $e$: $r_1 (r_2 + m s) < p' M s < e$. So the integer division of $d$ by $e$ gives the quotient $r_1$ and the remainder $r_1 (r_2 + m s)$.
+- **Division by $s$, by (c1).** Dividing the remainder by $r_1$, which goes evenly, leaves $r_2 + m s$. Since $r_2 < p' < s$, the integer division by $s$ gives the quotient $m$ and the remainder $r_2$.
+
+Together the conditions force $p > p' e > p'^2 M s$, so $p$ has to be far larger than $r_1$. With 257 against 995 bits, $r_1$ is a tiny number modulo $p$, and so is $r_1 m$. Both attacks build on this, and both use only $a$ and $u$.
 
 The example below and in the picture uses toy sizes: $p = 1{,}000{,}003$, $a = 566{,}199$, messages $m < 256$ and $1 \le r_1 \le 20$. Encrypting $m = 170$ with $r_1 = 13$ gives $u = 358{,}356$.
 
