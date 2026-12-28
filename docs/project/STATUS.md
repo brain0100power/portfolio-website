@@ -8,6 +8,7 @@
 - Stage 1: concepts A to D, D chosen; on `main` as `v0.1.0`
 - Stage 2: design system, Astro site with home page, project pages and one full write-up, palette file, dark mode, in-place project pages, tests; report in `docs/project/qa/stage-2-foundation.md`; approved, on `main` as `v0.2.0`
 - Stage 3: preview image for shared links, drafts of the legal pages (switched off by the owner), code and tables in write-ups, project template, `docs/GUIDE.md`; report in `docs/project/qa/stage-3-build-out.md`
+- First real project: `pqes.md`, a short write-up of the owner's PQES attacks, with the grid drawing `lattice.svg` (example numbers in the drawing match the text). Replaces the placeholder `project-1`.
 
 ## Next
 

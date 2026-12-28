@@ -101,5 +101,5 @@ test('a project page leads back to the page it was opened from', async ({ page }
 
 test('the next project follows the order and starts again after the last one', async ({ page }) => {
   await page.goto('/projects/project-10/');
-  await expect(page.locator('.next h3 a')).toHaveAttribute('href', '/projects/project-1/');
+  await expect(page.locator('.next h3 a')).toHaveAttribute('href', '/projects/pqes/');
 });
