@@ -54,7 +54,7 @@ $$
 
 Each condition then makes one step of decryption work:
 
-- **No wrap-around, by (c3).** By (c1), $r_2 < s$, and (c2) says $p' M s < e$. With $r_1 \le p' - 1$ this gives
+- **No wrap-around, by (c3).** By (c1), $r_2 < s$, and (c2) says $p' M s < e$. With $r_1 < p' - 1$ this gives
 
   $$
   \begin{aligned}
@@ -103,7 +103,7 @@ $$
 L = \left\{ \begin{pmatrix} M x \\ A x + p y \end{pmatrix} : x, y \in \mathbb{Z} \right\} .
 $$
 
-Choosing $x = r_1$ and $y = -k$ gives a point of $L$, and by the equation above it lies close (error of only $r_1m$) to the public target $t = (0, u)$:
+Choosing $x = r_1$ and $y = -k$ gives a point of $L$, and by the equation above it lies pretty close to the public target $t = (0, u)$:
 
 $$
 w = \begin{pmatrix} M r_1 \\ A r_1 - k p \end{pmatrix} = \begin{pmatrix} M r_1 \\ u + r_1 m \end{pmatrix}, \qquad w - t = \begin{pmatrix} M r_1 \\ r_1 m \end{pmatrix} .
