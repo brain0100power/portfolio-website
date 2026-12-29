@@ -85,43 +85,43 @@ $$
 r' = r_1 \cdot \frac{a - m}{a - m'} \bmod p ,
 $$
 
-so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ spreads the small interval $[1, p')$ across all of $\mathbb{Z}_p$. Nothing ties $c$ to $p'$, so $r'$ falls below $p'$ only by chance. Since $p$ is about $2^{738}$ times larger than $p'$, roughly one value in $2^{738}$ passes. In the example, $m' = 11$ gives 13, and $m' = 12$ gives $12\,745$.
+so $r'$ is the small $r_1$ times a fixed factor $c \ne 1$. Multiplying by $c$ modulo $p$ enables $r'$ to take any value in $\mathbb{Z}_p$. Thus, $r'$ falls below $p'$ only by chance. Since $p$ is about $2^{738}$ times larger than $p'$, roughly one value in $2^{738}$ satisfies $r'\le p'$, which is our distinguishing condition. In the example, $m' = 11$ gives 13, and $m' = 12$ gives $12\,745$.
 
-This breaks indistinguishability in its weakest form. The attacker chooses two messages, receives the encryption of one of them, and can tell which one it was, with no oracle at all. IND-CCA2, which the paper claims in Theorem 1, only gives the attacker more power, so it cannot hold either.
+This breaks indistinguishability in its weakest form. The attacker chooses two messages, receives the encryption of one of them, and can tell which one it was, with no oracle at all. IND-CCA2, which the paper claims in Theorem 1, only gives the attacker more power, so it cannot hold either. We could happily stop here (or unhappily) and live with the fact that the scheme is not IND-EAV secure. But it gets worse.
 
 ## From the ciphertext to a lattice
 
-With $2^{200}$ possible messages, guessing doesn't help, so recovering an unknown plaintext needs more. Write $A = a \bmod p$ and $M = 2^{200}$. The congruence $u \equiv r_1 (A - m)$ means that, for some integer $k$,
+There are $2^{200}$ possible messages, and we can recover the plaintext given only part of the public key and the ciphertext. Write $A = a \bmod p$ and $M = 2^{200}$. The congruence $u \equiv r_1 (A - m)$ means that, for some integer $k$,
 
 $$
 A r_1 - k p - u = r_1 m .
 $$
 
-That is one equation with three unknowns $r_1$, $k$ and $m$. But it is linear in $r_1$ and $k$, and the right side is small: $r_1 m < 2^{457}$, while $u$ and $p$ have 995 bits. Equations of this kind, linear with a small error, are what lattices are good at. Take the lattice
+That is one equation with three unknowns $r_1$, $k$ and $m$. But it is linear in $r_1$ and $k$, and the right side is small (relatively speaking): $r_1 m < 2^{457}$, while $u$ and $p$ have 995 bits. We can express this equation using the following lattice: 
 
 $$
 L = \left\{ \begin{pmatrix} M x \\ A x + p y \end{pmatrix} : x, y \in \mathbb{Z} \right\} .
 $$
 
-Choosing $x = r_1$ and $y = -k$ gives a point of $L$, and by the equation above it lies close to the public target $t = (0, u)$:
+Choosing $x = r_1$ and $y = -k$ gives a point of $L$, and by the equation above it lies close (error of only $r_1m$) to the public target $t = (0, u)$:
 
 $$
 w = \begin{pmatrix} M r_1 \\ A r_1 - k p \end{pmatrix} = \begin{pmatrix} M r_1 \\ u + r_1 m \end{pmatrix}, \qquad w - t = \begin{pmatrix} M r_1 \\ r_1 m \end{pmatrix} .
 $$
 
-The factor $M$ is a balancing trick. Without it, the error $(r_1, r_1 m)$ lies in a thin box of $2^{257}$ by $2^{457}$. Stretching the first axis by $M$ turns that box into a square of side $2^{457}$. The error gets no longer, but the lattice points move apart, so $w$ stands out more clearly.
+The factor $M$ is important to get the target closer to a lattice point w.r.t. the spaces between lattice points in the worst case. Without it, the error $(r_1, r_1 m)$ lies in a relatively thin box of $2^{257}$ by $2^{457}$. Stretching the first axis by $M$ turns that box into a square of side $2^{457}$. The upper bound on the error gets longer by a factor of at most $\sqrt{2}$, but the lattice density decreases by $2^{200}$, so $w$ stands out more clearly as a close point to the target.
 
-Why should $w$ be the closest lattice point to $t$, and not just one of many close ones? The lattice has determinant $M p \approx 2^{1194}$, the area each point takes up. For a random $A$ the lattice typically has no unusually short vectors, so neighbouring points are about $\sqrt{M p} \approx 2^{597}$ apart. The target lies within $2^{458}$ of $w$, about $2^{139}$ times closer than to any other point. Without the stretching, the spacing would be about $\sqrt{p} \approx 2^{497}$ and the margin only $2^{40}$. Finding the closest vector $w$ therefore gives
+Why should $w$ be the closest lattice point to $t$, and not just one of many close ones? The lattice has determinant $M p \approx 2^{1194}$, the area each point takes up. For a random $A$ the lattice typically has no unusually short vectors, so neighbouring points are about $\sqrt{M p} \approx 2^{597}$ apart. The target lies within $\lVert w-t \rVert < 2^{458}$ of $w$, about $2^{139}$ times closer than to any other point. Without the stretching, the spacing would be about $\sqrt{p} \approx 2^{497}$ and the margin only $2^{40}$. Finding the closest vector $w$ therefore gives
 
 $$
 r_1 = \frac{(w - t)_1}{M}, \qquad m = \frac{(w - t)_2}{r_1} .
 $$
 
-The paper states that lattice attacks "do not apply to PQES", since the scheme has no high-dimensional structure. That is the point: the closest vector problem is hard in high dimensions, but this lattice has dimension two, where it can be solved exactly in polynomial time.
+The paper states that lattice attacks "do not apply to PQES", since the scheme has no high-dimensional structure. That is a false assumption: the closest vector problem is hard in high dimensions, but this lattice has dimension two, where it can be solved efficiently.
 
 ## Solving it in two dimensions
 
-The basis $(M, A)$, $(0, p)$ is very skewed: both vectors are far longer than the spacing of the lattice. Lagrange–Gauss reduction fixes that. It works like Euclid's algorithm on vectors. Keep $b_1$ the shorter vector, subtract from $b_2$ the integer multiple of $b_1$ that makes it shortest, swap, and repeat until $b_2$ no longer gets shorter than $b_1$. As in Euclid's algorithm, the vectors shrink quickly, and the number of steps grows only with the bit length. Here `dot` is the inner product, and `round_div` divides and rounds to the nearest integer:
+The basis $(M, A)$, $(0, p)$ is very skewed: both vectors are typically far longer than the spacing of the lattice. Lagrange–Gauss reduction fixes that by finding a "close"-to-orthogonal basis of the lattice. Keep $b_1$ the shorter vector, subtract from $b_2$ the integer multiple of $b_1$ that makes it shortest, swap, and repeat until $b_2$ no longer gets shorter than $b_1$. The vectors shrink quickly, and the number of steps grows only with the bit length, which makes the procedure efficient. Here `dot` is the inner product, and `round_div` divides and rounds to the nearest integer:
 
 ```python
 def lagrange_reduce(b1, b2):
@@ -141,7 +141,7 @@ $$
 |\langle b_1, b_2 \rangle| \le \frac{\lVert b_1 \rVert^2}{2} \quad\text{and}\quad \lVert b_1 \rVert \le \lVert b_2 \rVert .
 $$
 
-In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points around it, nearest first, and keeps the first one that decodes: $M$ divides the first coordinate, $r_1 < p'$, $r_1$ divides the second, $m < M$, and $r_1 (A - m) \equiv u$.
+In such a basis, rounding works. Write $t = c_1 b_1 + c_2 b_2$ with real $c_1, c_2$, and round both coefficients to integers. This is Babai's rounding. It lands on the closest point or very near it, so the code checks the 25 points (our rounded integer coordinate with respective integer offsets between $-2$ and $2$) around it, nearest first, and keeps the first one that satisfies all conditions: $M$ divides the first coordinate of $w-t$, and $r_1 < p'$ where $r_1$ divides the second coordinate, and finally $m < M$ with $r_1 (A - m) \equiv u$.
 
 In the example, $A = a \bmod p = 59\,431$, and five reduction steps turn $(16, 59\,431)$ and $(0, 100\,003)$ into $(1\,104, 616)$ and $(-592, 1\,119)$. Both have length about $1\,265 \approx \sqrt{16 \cdot 100\,003}$, the spacing estimated above. The target $(0, 72\,439)$ has coefficients $26.80$ and $49.98$. Rounding them to 27 and 50 gives $w = (208, 72\,582)$, circled in the figure below, and
 
