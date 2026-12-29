@@ -20,7 +20,7 @@ export const site = {
   contact: '[One sentence inviting people to write, with what you are open to.]',
 
   email: 'ediz.koeller@rwth-aachen.de',
-  github: '#',
+  github: 'https://github.com/brain0100power',
   linkedin: 'https://www.linkedin.com/in/ediz-k%C3%B6ller-66b5a3274/',
   /** Put the file into public/ and write its path here, for example '/cv.pdf' */
   cv: '#',
