@@ -13,17 +13,27 @@ interface Experience {
 }
 
 export const achievements: Achievement[] = [
-  { text: '[An award, publication, certificate or result you are proud of]', year: '[Year]' },
-  { text: '[Another achievement, with one measurable detail]', year: '[Year]' },
-  { text: '[Another achievement]', year: '[Year]' },
+  {
+    text: "Dean's List, RWTH Aachen University, for the top 5 % of computer science students",
+    year: 'Since 2024',
+  },
+  { text: 'German Mathematical Society (DMV) Award for Excellence in Mathematics', year: '2022' },
 ];
 
 export const experience: Experience[] = [
   {
-    position: '[Position], [Employer]',
-    text: '[One or two sentences on responsibility and result.]',
+    position: 'Student research assistant, COMSYS, RWTH Aachen University',
+    text: 'Designed and evaluated experiments for an industrial intrusion detection system.',
+    time: 'Nov 2025 to Feb 2026',
+  },
+  {
+    position: 'B.Sc. in Computer Science with distinction, RWTH Aachen University',
+    text: 'Overall grade 1.1 on the German scale, where 1.0 is the best. Thesis in network security, graded 1.0.',
     time: '[Start to end]',
   },
-  { position: '[Position], [Employer]', text: '[One sentence.]', time: '[Start to end]' },
-  { position: 'Diplom in computer science, [University]', text: '[Thesis topic or focus.]', time: '[Start to end]' },
+  {
+    position: 'Student intern, Forschungszentrum Jülich',
+    text: 'Simulated Brownian motion in Jupyter notebooks with NumPy.',
+    time: 'Jan to Feb 2020',
+  },
 ];
